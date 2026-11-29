@@ -73,11 +73,9 @@
       </div>
       <div class="sounds">
         <h3>79 factory sounds</h3>
-        <p class="muted">All level-matched, in seven families. Star your favorites, search by name, and save your own sounds (they are shared by the app and the plugin). The MPC version has them all too.</p>
-        <ul class="tags">
-          <li>Pad</li><li>Lead</li><li>Bass</li><li>Keys</li><li>Atmos</li><li>FX</li><li>Discord</li>
-        </ul>
-        <p class="fine">A few to try: PAD The Pack, Lone Howl, Full Moon Call, Winter Coat, Vowel Choir, Long Night, Pathfinder, Ghost Whistle, Acid Paw, Rival Reese, Night Run, Lodge Piano, Ice Bells, Trail Echo, Frozen Wind, Whisper Trees, Pack Riser, Homecoming, The Fracture, Torn Sky.</p>
+        <p class="muted">All level-matched, sorted into Pad, Lead, Bass, Keys, Atmos and FX, plus the Discord showcases. Star your favorites, search by name, and save your own sounds (the app and the plugin share them). The MPC version has them all too. Tap a family to hear 15 seconds of it.</p>
+        <ul class="clips"><li><button type="button" class="clip" data-src="../audio/clips/clip-pad.mp3" aria-pressed="false"><span class="ico" aria-hidden="true">&#9654;</span><span class="fam">Pad</span><span class="pre">PAD The Pack</span></button></li><li><button type="button" class="clip" data-src="../audio/clips/clip-lead.mp3" aria-pressed="false"><span class="ico" aria-hidden="true">&#9654;</span><span class="fam">Lead</span><span class="pre">Full Moon Call</span></button></li><li><button type="button" class="clip" data-src="../audio/clips/clip-bass.mp3" aria-pressed="false"><span class="ico" aria-hidden="true">&#9654;</span><span class="fam">Bass</span><span class="pre">Acid Paw</span></button></li><li><button type="button" class="clip" data-src="../audio/clips/clip-keys.mp3" aria-pressed="false"><span class="ico" aria-hidden="true">&#9654;</span><span class="fam">Keys</span><span class="pre">Lodge Piano</span></button></li><li><button type="button" class="clip" data-src="../audio/clips/clip-atmos.mp3" aria-pressed="false"><span class="ico" aria-hidden="true">&#9654;</span><span class="fam">Atmos</span><span class="pre">Whisper Trees</span></button></li><li><button type="button" class="clip" data-src="../audio/clips/clip-fx.mp3" aria-pressed="false"><span class="ico" aria-hidden="true">&#9654;</span><span class="fam">FX</span><span class="pre">Pack Riser</span></button></li><li><button type="button" class="clip" data-src="../audio/clips/clip-discord.mp3" aria-pressed="false"><span class="ico" aria-hidden="true">&#9654;</span><span class="fam">Discord</span><span class="pre">The Fracture</span></button></li></ul>
+        <p class="fine">More to try: Lone Howl, Winter Coat, Vowel Choir, Long Night, Pathfinder, Ghost Whistle, Rival Reese, Night Run, Ice Bells, Trail Echo, Frozen Wind, Homecoming, Torn Sky.</p>
       </div>
     </div>
   </section>
@@ -160,7 +158,7 @@
           <a class="btn btn-primary" href="https://github.com/CRTTek/wolfpak/releases/latest/download/Wolfpak-Standalone-Windows.zip">Standalone app <small>Windows</small></a>
           <a class="btn btn-ghost" href="https://github.com/CRTTek/wolfpak/releases/latest/download/Wolfpak-MPC.zip">Akai MPC <small>MPC OS 3.10.1+</small></a>
         </div>
-        <p class="fine">Always the newest version. <a href="https://github.com/CRTTek/wolfpak/releases">Release notes &amp; older versions</a></p>
+        <p class="fine">Always the newest version. <a href="guide/">Quick-start guide</a> · <a href="https://github.com/CRTTek/wolfpak/releases">Release notes &amp; older versions</a></p>
 
         <table class="specs" aria-label="Wolfpak specifications">
           <tr><th>Version</th><td><span data-gh="version">1.8.0</span> <span class="muted">(<span data-gh="date">29 Nov 2026</span>)</span></td></tr>
@@ -230,5 +228,16 @@ document.querySelectorAll('[data-gh=version]').forEach(function(e){e.textContent
 document.querySelectorAll('[data-gh=date]').forEach(function(e){e.textContent=d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})});
 if(mb>0)document.querySelectorAll('[data-gh=size]').forEach(function(e){e.textContent=Math.round(mb)});
 }).catch(function(){});
+</script>
+<script>
+(function(){var a=new Audio();a.preload='none';var cur=null;
+function reset(){if(cur){cur.setAttribute('aria-pressed','false');cur.querySelector('.ico').innerHTML='&#9654;';}cur=null;}
+document.querySelectorAll('.clip').forEach(function(b){b.addEventListener('click',function(){
+ if(cur===b&&!a.paused){a.pause();reset();return;}
+ document.querySelectorAll('.player audio').forEach(function(o){o.pause();});
+ reset();a.src=b.dataset.src;a.play();cur=b;b.setAttribute('aria-pressed','true');b.querySelector('.ico').innerHTML='&#10074;&#10074;';});});
+a.addEventListener('ended',reset);
+document.querySelectorAll('.player audio').forEach(function(o){o.addEventListener('play',function(){a.pause();reset();});});
+})();
 </script>
 </body></html>
