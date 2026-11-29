@@ -156,6 +156,11 @@ details { background: var(--panel); border: 1px solid var(--line); border-radius
 details summary { cursor: pointer; font-weight: 600; }
 details[open] summary { margin-bottom: 10px; }
 details ol, details ul { margin: 0 0 .6em; padding-left: 1.3em; }
+.changelog { list-style: none; padding: 0 !important; }
+.changelog li { padding: 8px 0; border-bottom: 1px solid var(--line); }
+.changelog li:last-child { border-bottom: 0; }
+.changelog b { margin-right: 6px; }
+.changelog .muted { font-size: .85rem; margin-right: 6px; }
 code { background: rgba(167,139,250,.12); padding: 1px 6px; border-radius: 6px; font-size: .9em; }
 
 /* Guide */
