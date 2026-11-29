@@ -188,3 +188,9 @@ table.ref td:first-child { font-weight: 500; padding-right: 20px; min-width: 9em
   .gallery { grid-template-columns: 1fr; }
   .download-box { padding: 22px; }
 }
+
+/* CRT wordmark */
+.brand-word { height: 30px; width: auto; display: block; }
+.hero-logo { display: inline-flex; flex-direction: column; align-items: center; margin-bottom: 1.2em; }
+.hero-logo img { width: clamp(170px, 26vw, 260px); height: auto; display: block; filter: drop-shadow(0 2px 14px rgba(10,12,28,.75)); }
+.hero-logo span { font-family: var(--display); font-weight: 300; letter-spacing: .9em; margin-right: -.9em; font-size: clamp(.9rem, 1.6vw, 1.15rem); color: var(--text); margin-top: .5em; }
