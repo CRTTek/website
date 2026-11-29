@@ -1,4 +1,4 @@
-# Wolfpak controls reference (v1.9)
+# Wolfpak controls reference (v1.11, beta)
 
 Wolfpak plays every note as a whole wolf family: two **parents** (the main oscillators), **pups** an octave up,
 **elders** an octave down, and up to four extra **pack** howlers, all shaped by a **howl** (a vowel-like formant).
@@ -113,11 +113,23 @@ Wolfpak plays every note as a whole wolf family: two **parents** (the main oscil
 | Octave | ±2 octaves |
 | Howl Sync | Locks the scoop to a note length (Off, 1/32, 1/16, 1/8, 1/4) |
 
+## MOD
+
+| Control | What it does |
+|---|---|
+| LFO 2 Shape / LFO 2 Rate | A second, independent LFO |
+| MPE | For MPE controllers: each note has its own bend, pressure and slide (pressure = more howl, slide up = brighter) |
+| MPE Bend | Pitch-bend range of each MPE note (default 48 semitones) |
+| Mod 1-3 Src | What moves it: LFO 1, LFO 2, velocity, mod wheel, pressure, slide, filter envelope, random per note, key |
+| Mod 1-3 Via | Scales the source by a second one (e.g. LFO via mod wheel); Off = no scaling |
+| Mod 1-3 Dest | What it moves: pitch, cutoff, resonance, howl, muzzle, Discord, volume, breath, lament |
+| Mod 1-3 Amt | How much, and which way (-100% to +100%) |
+
 ## Presets
 
 Click the preset name:
 - **★ FAVORITES**: the sounds you starred.
-- **PAD, LEAD, BASS, KEYS, ATMOS, FX, INIT**: the 79 factory sounds by category.
+- **PAD, LEAD, BASS, KEYS, ATMOS, FX, INIT**: the 82 factory sounds by category.
 - **USER**: your saved sounds, plus *Open presets folder*.
 - **Search...**: type part of a name or a category (for example *bass*, *moon*, *discord*).
 - **Save current sound...**: name it, and it is saved in `Documents\CRTTek\Wolfpak\Presets` (`.wolfpreset`
