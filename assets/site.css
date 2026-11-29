@@ -51,7 +51,7 @@ p { margin: 0 0 1em; }
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; height: 62px; gap: 16px; }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-family: var(--display); font-weight: 600; font-size: 1.15rem; letter-spacing: .04em; }
 .brand:hover { text-decoration: none; }
-.brand-mark { width: 28px; height: 28px; }
+.brand-mark { width: 32px; height: 32px; }
 .nav { display: flex; gap: 22px; }
 .nav a { color: var(--muted); font-size: .95rem; font-weight: 500; }
 .nav a:hover, .nav a[aria-current="page"] { color: var(--text); text-decoration: none; }
