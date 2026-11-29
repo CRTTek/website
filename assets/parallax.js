@@ -8,7 +8,7 @@
     ticking = false;
     var y = window.scrollY;
     if (y > hero.offsetTop + hero.offsetHeight) return;
-    img.style.transform = 'translate3d(0,' + (y * 0.45).toFixed(1) + 'px,0)';
+    img.style.transform = 'translate3d(0,' + (y * 0.6).toFixed(1) + 'px,0)';
   }
   window.addEventListener('scroll', function () {
     if (!ticking) { ticking = true; requestAnimationFrame(update); }
