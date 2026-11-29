@@ -196,5 +196,10 @@ table.ref td:first-child { font-weight: 500; padding-right: 20px; min-width: 9em
 h1.wv { margin: 0 auto .6em; line-height: 0; }
 h1.wv img { display: block; margin: 0 auto; width: clamp(290px, 62vw, 680px); height: auto; filter: drop-shadow(0 0 5px rgba(10,12,28,.95)) drop-shadow(0 2px 18px rgba(10,12,28,.85)); }
 
-/* Star layer for parallax depth (Wolfpak hero) */
-.hero-art .stars { position: absolute; inset: -40% 0 0 0; background: url("img/stars.svg") repeat; background-size: 700px 500px; pointer-events: none; }
+/* Night sky that flows down the whole page, darkening as it goes (Wolfpak page) */
+body.sky { background: linear-gradient(180deg, #213656 0px, #1a2b47 700px, #121d35 1600px, #0c1328 2800px, #080a17 100%); }
+.sky-stars { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: url("img/stars.svg") repeat 0 0 / 700px 500px; }
+body.sky .hero { border-bottom: 0; }
+body.sky .hero-art { -webkit-mask-image: linear-gradient(180deg, #000 50%, transparent 100%); mask-image: linear-gradient(180deg, #000 50%, transparent 100%); }
+body.sky .hero-art::after { background: linear-gradient(180deg, rgba(10,12,28,.1) 0%, rgba(10,12,28,.3) 60%, transparent 100%); }
+body.sky section.alt { background: transparent; border-color: transparent; }
