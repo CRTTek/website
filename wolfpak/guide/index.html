@@ -31,7 +31,7 @@
     <div class="wrap guide" style="max-width:900px">
       <div class="eyebrow">Wolfpak · Quick-start guide</div>
       <h1 style="font-size:clamp(2rem,5vw,3rem);letter-spacing:0;font-weight:500">Play Wolfpak in five minutes</h1>
-      <p class="muted">Version 1.8. Need to install it first? See <a href="../#download">Download</a>. Still stuck? <a href="../../support/">Support</a>.</p>
+      <p class="muted">Version 1.11 (beta).11 (beta). Need to install it first? See <a href="../#download">Download</a>. Still stuck? <a href="../../support/">Support</a>.</p>
       <ol class="steps">
         <li><strong>Open it.</strong> Load Wolfpak as a VST3 instrument in your DAW, or run <code>Wolfpak.exe</code>. In the standalone app, click the screen and play the keys A to P (Z and X change octave).</li>
         <li><strong>Pick a sound.</strong> Use ◀ ▶ next to the preset name, or click the name to browse categories, search and star favorites.</li>
@@ -39,7 +39,7 @@
         <li><strong>Tear the pack apart.</strong> Turn up <em>Discord</em> and try the Tear and Reunite motions on the DISCORD page.</li>
         <li><strong>Save it.</strong> Click the preset name, then <em>Save current sound...</em></li>
       </ol>
-      <p class="toc"><strong>Reference:</strong> <a href="#everywhere">Everywhere</a> · <a href="#home">Home</a> · <a href="#discord">Discord</a> · <a href="#family">Family</a> · <a href="#howl">Howl</a> · <a href="#space">Space</a> · <a href="#motion">Motion</a> · <a href="#presets">Presets</a> · <a href="#midi">Midi</a> · <a href="#standalone-app">Standalone app</a></p>
+      <p class="toc"><strong>Reference:</strong> <a href="#everywhere">Everywhere</a> · <a href="#home">Home</a> · <a href="#discord">Discord</a> · <a href="#family">Family</a> · <a href="#howl">Howl</a> · <a href="#space">Space</a> · <a href="#motion">Motion</a> · <a href="#mod">Mod</a> · <a href="#presets">Presets</a> · <a href="#midi">MIDI</a> · <a href="#standalone-app">Standalone app</a></p>
 <p>Wolfpak plays every note as a whole wolf family: two <strong>parents</strong> (the main oscillators), <strong>pups</strong> an octave up,
 <strong>elders</strong> an octave down, and up to four extra <strong>pack</strong> howlers, all shaped by a <strong>howl</strong> (a vowel-like formant).</p>
 <h2 id="everywhere">Everywhere</h2>
@@ -72,8 +72,24 @@
 <td>Preset menu: Favorites, categories, USER, Search, Save, star (see <em>Presets</em>)</td>
 </tr>
 <tr>
+<td>Right-click a knob</td>
+<td>Type an exact value (e.g. <code>2.4k</code>), reset it, or <strong>MIDI learn</strong> it (then move a control on your keyboard)</td>
+</tr>
+<tr>
+<td>Rest the mouse on a control</td>
+<td>A one-line tip on what it does</td>
+</tr>
+<tr>
+<td>Ctrl+Z / Ctrl+Y (or ↶ ↷)</td>
+<td>Undo / redo</td>
+</tr>
+<tr>
+<td><strong>A</strong> / <strong>B</strong></td>
+<td>Flip between two versions of your sound</td>
+</tr>
+<tr>
 <td>Click the <strong>WOLFPAK</strong> name</td>
-<td>Update menu: check for updates now, automatic check on/off</td>
+<td>Window size (75% to 200%), update check, License</td>
 </tr>
 <tr>
 <td><strong>UPDATE x.y.z</strong> button</td>
@@ -393,15 +409,56 @@
 </tr>
 </tbody>
 </table></div>
+<h2 id="mod">MOD</h2>
+<div class="table-wrap"><table class="ref">
+<thead>
+<tr>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LFO 2 Shape / LFO 2 Rate</td>
+<td>A second, independent LFO</td>
+</tr>
+<tr>
+<td>MPE</td>
+<td>For MPE controllers: each note has its own bend, pressure and slide (pressure = more howl, slide up = brighter)</td>
+</tr>
+<tr>
+<td>MPE Bend</td>
+<td>Pitch-bend range of each MPE note (default 48 semitones)</td>
+</tr>
+<tr>
+<td>Mod 1-3 Src</td>
+<td>What moves it: LFO 1, LFO 2, velocity, mod wheel, pressure, slide, filter envelope, random per note, key</td>
+</tr>
+<tr>
+<td>Mod 1-3 Via</td>
+<td>Scales the source by a second one (e.g. LFO via mod wheel); Off = no scaling</td>
+</tr>
+<tr>
+<td>Mod 1-3 Dest</td>
+<td>What it moves: pitch, cutoff, resonance, howl, muzzle, Discord, volume, breath, lament</td>
+</tr>
+<tr>
+<td>Mod 1-3 Amt</td>
+<td>How much, and which way (-100% to +100%)</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="presets">Presets</h2>
-<p>Click the preset name:
-- <strong>★ FAVORITES</strong>: the sounds you starred.
-- <strong>PAD, LEAD, BASS, KEYS, ATMOS, FX, INIT</strong>: the 79 factory sounds by category.
-- <strong>USER</strong>: your saved sounds, plus <em>Open presets folder</em>.
-- <strong>Search...</strong>: type part of a name or a category (for example <em>bass</em>, <em>moon</em>, <em>discord</em>).
-- <strong>Save current sound...</strong>: name it, and it is saved in <code>Documents\CRTTek\Wolfpak\Presets</code> (<code>.wolfpreset</code>
-  files; the app and the plugin share them, and you can copy them to another PC).
-- <strong>★ Add to favorites / ☆ Remove</strong>: stars the current sound.</p>
+<p>Click the preset name:</p>
+<ul>
+<li><strong>★ FAVORITES</strong>: the sounds you starred.</li>
+<li><strong>PAD, LEAD, BASS, KEYS, ATMOS, FX, INIT</strong>: the 82 factory sounds by category.</li>
+<li><strong>USER</strong>: your saved sounds, plus <em>Open presets folder</em>.</li>
+<li><strong>Search...</strong>: type part of a name or a category (for example <em>bass</em>, <em>moon</em>, <em>discord</em>).</li>
+<li><strong>Save current sound...</strong>: name it, and it is saved in <code>Documents\CRTTek\Wolfpak\Presets</code> (<code>.wolfpreset</code>
+  files; the app and the plugin share them, and you can copy them to another PC).</li>
+<li><strong>★ Add to favorites / ☆ Remove</strong>: stars the current sound.</li>
+</ul>
 <p>On the MPC, use the MPC's own program save; the factory presets are the same.</p>
 <h2 id="midi">MIDI</h2>
 <div class="table-wrap"><table class="ref">
@@ -502,6 +559,14 @@
 <tr>
 <td>Help &gt; Check for updates</td>
 <td>Automatic check on/off, or check now</td>
+</tr>
+<tr>
+<td>View &gt; Window size</td>
+<td>75% to 200%</td>
+</tr>
+<tr>
+<td>Help &gt; License</td>
+<td>Opens the license at crttek.com</td>
 </tr>
 </tbody>
 </table></div>
