@@ -107,7 +107,11 @@ section.alt { background: var(--bg-2); border-top: 1px solid var(--line); border
 .player { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
 .player h3 { margin-bottom: .2em; }
 .player p { color: var(--muted); font-size: .92rem; }
-.player iframe { width: 100%; height: 72px; border: 0; border-radius: 10px; background: #1f1f1f; display: block; margin-top: 10px; }
+.player audio { width: 100%; display: block; margin-top: 10px; color-scheme: dark; }
+.chapters { list-style: none; padding: 0; margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.chapters button { font: inherit; font-size: .82rem; color: var(--text); background: rgba(167,139,250,.08); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; cursor: pointer; }
+.chapters button:hover { background: rgba(167,139,250,.2); }
+.chapters button span { color: var(--aurora); font-variant-numeric: tabular-nums; }
 
 /* Gallery */
 .gallery { display: grid; gap: 16px; grid-template-columns: repeat(3, 1fr); }

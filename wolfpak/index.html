@@ -59,13 +59,15 @@
       <div class="players">
         <div class="player">
           <h3>Wolfpak demo</h3>
-          <p>Made entirely with Wolfpak 1.8: intro 0:00 · verse 0:15 · the Fracture 0:32 · chorus 0:36 · the Reunion 1:04 · final chorus 1:08.</p>
-          <iframe src="https://drive.google.com/file/d/1Z-kfuEztVZz6oVSyF7squyB5yJNc65vF/preview" title="Wolfpak demo song" loading="lazy" allow="autoplay"></iframe>
+          <p>Made entirely with Wolfpak 1.8.</p>
+          <audio controls preload="metadata" src="../audio/wolfpak_demo_song11.mp3">Your browser can't play this audio. <a href="../audio/wolfpak_demo_song11.mp3">Download the MP3</a>.</audio>
+          <ul class="chapters"><li><button type="button" data-t="0"><span>0:00</span> Intro</button></li><li><button type="button" data-t="15"><span>0:15</span> Verse</button></li><li><button type="button" data-t="32"><span>0:32</span> The Fracture</button></li><li><button type="button" data-t="36"><span>0:36</span> Chorus</button></li><li><button type="button" data-t="64"><span>1:04</span> The Reunion</button></li><li><button type="button" data-t="68"><span>1:08</span> Final chorus</button></li></ul>
         </div>
         <div class="player">
           <h3>Discord, new in 1.5</h3>
-          <p>0:00 The Fracture · 0:20 The Reunion · 0:32 Torn Sky with a Rival lead.</p>
-          <iframe src="https://drive.google.com/file/d/1PuBrH9V4iiJmn7Z5LnX9tpmZgSKOCI5K/preview" title="Wolfpak Discord demo" loading="lazy" allow="autoplay"></iframe>
+          <p>Held chords tear apart, then snap back in tune.</p>
+          <audio controls preload="metadata" src="../audio/wolfpak_discord_demo.mp3">Your browser can't play this audio. <a href="../audio/wolfpak_discord_demo.mp3">Download the MP3</a>.</audio>
+          <ul class="chapters"><li><button type="button" data-t="0"><span>0:00</span> The Fracture</button></li><li><button type="button" data-t="20"><span>0:20</span> The Reunion</button></li><li><button type="button" data-t="32"><span>0:32</span> Torn Sky with a Rival lead</button></li></ul>
         </div>
       </div>
     </div>
@@ -194,4 +196,9 @@
     </nav>
   </div>
 </footer>
+<script>
+document.querySelectorAll('.player').forEach(function(pl){var a=pl.querySelector('audio');if(!a)return;
+pl.querySelectorAll('.chapters button').forEach(function(b){b.addEventListener('click',function(){a.currentTime=+b.dataset.t;a.play();});});
+a.addEventListener('play',function(){document.querySelectorAll('.player audio').forEach(function(o){if(o!==a)o.pause();});});});
+</script>
 </body></html>
