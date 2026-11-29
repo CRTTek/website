@@ -207,10 +207,10 @@
         <details id="changes">
           <summary>What's new in each version</summary>
           <ul class="changelog" data-gh="changelog">
-            <li><b>1.10</b> <span class="muted">29 Nov 2026</span> One-click Windows installer: plugin and app together, Start menu entry, clean uninstall. Fixed: the app no longer opens a black command window behind it.</li>
-            <li><b>1.9</b> <span class="muted">29 Nov 2026</span> Window size from 75% to 200%. Right-click any knob to type a value, reset it or MIDI learn it. Undo and redo, A/B compare, and tooltips.</li>
-            <li><b>1.8</b> <span class="muted">29 Nov 2026</span> 40 new factory sounds (79 in all). Save your own sounds, star favorites, and search presets by name or category.</li>
-            <li><b>1.7</b> <span class="muted">29 Nov 2026</span> Cleaner high notes with no harsh "ghost" tones, and smoother filter and pitch sweeps.</li>
+            <li><b>1.10</b> One-click Windows installer: plugin and app together, Start menu entry, clean uninstall. Fixed: the app no longer opens a black command window behind it.</li>
+            <li><b>1.9</b> Window size from 75% to 200%. Right-click any knob to type a value, reset it or MIDI learn it. Undo and redo, A/B compare, and tooltips.</li>
+            <li><b>1.8</b> 40 new factory sounds (79 in all). Save your own sounds, star favorites, and search presets by name or category.</li>
+            <li><b>1.7</b> Cleaner high notes with no harsh "ghost" tones, and smoother filter and pitch sweeps.</li>
             <li><b>1.6</b> Every howl lands exactly in tune. New Howl Sync locks the scoop to your tempo.</li>
             <li><b>1.5</b> Discord: one control tears the pack out of tune, with Tear and Reunite modes, a DISCORD page and 4 presets.</li>
             <li><b>1.4.3</b> Update check with an UPDATE button.</li>
@@ -258,10 +258,8 @@ function n(v){return v.replace(/^v/,'').split('.').map(Number)}
 function newer(a,b){a=n(a);b=n(b);for(var i=0;i<3;i++){if((a[i]||0)!==(b[i]||0))return (a[i]||0)>(b[i]||0)}return false}
 var top=ul.querySelector('li b').textContent;
 rs.filter(function(r){return !r.draft&&!r.prerelease&&newer(r.tag_name,top)}).reverse().forEach(function(r){
-var m=(r.body||'').match(/^\*\*(.+?)\*\*\s*$/m),li=document.createElement('li'),b=document.createElement('b'),sp=document.createElement('span');
-b.textContent=r.tag_name.replace(/^v/,'').replace(/\.0$/,'');sp.className='muted';
-sp.textContent=new Date(r.published_at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
-li.append(b,' ',sp,' '+(m?m[1]:'See the release notes.'));ul.insertBefore(li,ul.firstChild);});
+var m=(r.body||'').match(/^\*\*(.+?)\*\*\s*$/m),li=document.createElement('li'),b=document.createElement('b');
+b.textContent=r.tag_name.replace(/^v/,'').replace(/\.0$/,'');li.append(b,' '+(m?m[1]:'See the release notes.'));ul.insertBefore(li,ul.firstChild);});
 }).catch(function(){});
 </script>
 <script>
