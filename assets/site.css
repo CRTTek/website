@@ -195,3 +195,6 @@ table.ref td:first-child { font-weight: 500; padding-right: 20px; min-width: 9em
 /* Wildervoice line-art headline */
 h1.wv { margin: 0 auto .6em; line-height: 0; }
 h1.wv img { display: block; margin: 0 auto; width: clamp(290px, 62vw, 680px); height: auto; filter: drop-shadow(0 0 5px rgba(10,12,28,.95)) drop-shadow(0 2px 18px rgba(10,12,28,.85)); }
+
+/* Star layer for parallax depth (Wolfpak hero) */
+.hero-art .stars { position: absolute; inset: -40% 0 0 0; background: url("img/stars.svg") repeat; background-size: 700px 500px; pointer-events: none; }

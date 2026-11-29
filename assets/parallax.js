@@ -1,14 +1,17 @@
-// Hero background drifts slower than the page (parallax). Off for reduced-motion users.
+// Hero layers drift slower than the page (parallax). Off for reduced-motion users.
 (function () {
-  var img = document.querySelector('.hero-art img');
+  var hero = document.querySelector('.hero');
+  var img = hero && hero.querySelector('.hero-art img');
   if (!img || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var hero = img.closest('.hero'), ticking = false;
-  img.style.willChange = 'transform';
+  var layers = [[img, 0.6]];
+  hero.querySelectorAll('[data-speed]').forEach(function (el) { layers.push([el, parseFloat(el.dataset.speed)]); });
+  layers.forEach(function (l) { l[0].style.willChange = 'transform'; });
+  var ticking = false;
   function update() {
     ticking = false;
     var y = window.scrollY;
     if (y > hero.offsetTop + hero.offsetHeight) return;
-    img.style.transform = 'translate3d(0,' + (y * 0.6).toFixed(1) + 'px,0)';
+    layers.forEach(function (l) { l[0].style.transform = 'translate3d(0,' + (y * l[1]).toFixed(1) + 'px,0)'; });
   }
   window.addEventListener('scroll', function () {
     if (!ticking) { ticking = true; requestAnimationFrame(update); }
