@@ -1,4 +1,4 @@
-# Wolfpak controls reference (v1.8)
+# Wolfpak controls reference (v1.9)
 
 Wolfpak plays every note as a whole wolf family: two **parents** (the main oscillators), **pups** an octave up,
 **elders** an octave down, and up to four extra **pack** howlers, all shaped by a **howl** (a vowel-like formant).
@@ -12,7 +12,11 @@ Wolfpak plays every note as a whole wolf family: two **parents** (the main oscil
 | Double-click a knob | Back to its default |
 | ◀ / ▶ by the preset name | Previous / next factory preset |
 | Click the preset name | Preset menu: Favorites, categories, USER, Search, Save, star (see *Presets*) |
-| Click the **WOLFPAK** name | Update menu: check for updates now, automatic check on/off |
+| Right-click a knob | Type an exact value (e.g. `2.4k`), reset it, or **MIDI learn** it (then move a control on your keyboard) |
+| Rest the mouse on a control | A one-line tip on what it does |
+| Ctrl+Z / Ctrl+Y (or ↶ ↷) | Undo / redo |
+| **A** / **B** | Flip between two versions of your sound |
+| Click the **WOLFPAK** name | Window size (75% to 200%), update check, License |
 | **UPDATE x.y.z** button | Appears when a newer version is out; opens crttek.com |
 
 ## HOME
@@ -151,3 +155,5 @@ On the MPC, use the MPC's own program save; the factory presets are the same.
 | MIDI menu | All MIDI inputs, or one keyboard |
 | Help > All notes off | Stops stuck notes |
 | Help > Check for updates | Automatic check on/off, or check now |
+| View > Window size | 75% to 200% |
+| Help > License | Opens the license at crttek.com |
