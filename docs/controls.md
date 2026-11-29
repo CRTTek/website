@@ -1,4 +1,4 @@
-# Wolfpak controls reference (v1.11, beta)
+# Wolfpak controls reference (v1.12, beta)
 
 Wolfpak plays every note as a whole wolf family: two **parents** (the main oscillators), **pups** an octave up,
 **elders** an octave down, and up to four extra **pack** howlers, all shaped by a **howl** (a vowel-like formant).
@@ -44,7 +44,7 @@ Wolfpak plays every note as a whole wolf family: two **parents** (the main oscil
 | Motion Div | The note length used when synced (1/64 to 2 bars) |
 | Disharmony | The pack's fixed, uneven spread (0 to 50 cents) |
 | Bond | Detune between the two parents (0 to 50 cents) |
-| Pack Size | Extra howlers, 0 to 4 |
+| Chord Pull | As the pack tears, each wolf leans to the detune that grates hardest against the other notes you hold; resolves in tune at Discord 0 |
 
 ## FAMILY
 
@@ -129,7 +129,7 @@ Wolfpak plays every note as a whole wolf family: two **parents** (the main oscil
 
 Click the preset name:
 - **★ FAVORITES**: the sounds you starred.
-- **PAD, LEAD, BASS, KEYS, ATMOS, FX, INIT**: the 82 factory sounds by category.
+- **PAD, LEAD, BASS, KEYS, ATMOS, FX, INIT**: the 83 factory sounds by category.
 - **USER**: your saved sounds, plus *Open presets folder*.
 - **Search...**: type part of a name or a category (for example *bass*, *moon*, *discord*).
 - **Save current sound...**: name it, and it is saved in `Documents\CRTTek\Wolfpak\Presets` (`.wolfpreset`
