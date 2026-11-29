@@ -19,6 +19,6 @@ start = s.index('<p class="toc">')
 end = s.index('    </div>\n  </section>', start)
 s = s[:start] + f'<p class="toc"><strong>Reference:</strong> {toc}</p>\n' + html + '\n' + s[end:]
 if ver:
-    s = re.sub(r'<p class="muted">Version [\d.]+\.', f'<p class="muted">Version {ver} (beta).', s, count=1)
+    s = re.sub(r'<p class="muted">Version [^<]*?\. Need', f'<p class="muted">Version {ver} (beta). Need', s, count=1)
 open(p, 'w').write(s)
 print(ver, [i for i, _ in heads])
