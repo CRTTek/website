@@ -204,3 +204,9 @@ body.sky .hero-art { bottom: -90vh; overflow: hidden; --haze: linear-gradient(18
 body.sky main > section:not(.hero) { position: relative; z-index: 1; }
 body.sky .hero-art::after { background: linear-gradient(180deg, rgba(10,12,28,.1) 0%, rgba(10,12,28,.25) 40%, transparent 100%); }
 body.sky section.alt { background: transparent; border-color: transparent; }
+
+/* "The Pack" heading that introduces the feature sections below it */
+.pack-intro { padding-bottom: 8px; text-align: center; }
+.pack-intro h2 { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 300; letter-spacing: .06em; margin-bottom: .45em; }
+.pack-intro p { margin: 0 auto; }
+.pack-intro + section { padding-top: 48px; }
