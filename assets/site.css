@@ -218,3 +218,6 @@ body.sky section.alt { background: transparent; border-color: transparent; }
 .pack-intro h2 { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 300; letter-spacing: .06em; margin-bottom: .45em; }
 .pack-intro p { margin: 0 auto; }
 .pack-intro + section { padding-top: 48px; }
+.request-buttons { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0 8px; }
+.steps { padding-left: 1.3em; }
+.steps li { margin-bottom: .8em; }
