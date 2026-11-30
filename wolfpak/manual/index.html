@@ -1,0 +1,884 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="canonical" href="https://www.crttek.com/wolfpak/manual/">
+<meta property="og:url" content="https://www.crttek.com/wolfpak/manual/">
+<meta property="og:image" content="https://www.crttek.com/assets/img/og-wolfpak.jpg">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wolfpak manual | CRTTek</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Wolfpak user manual: every control explained, with the presets each one shines in. Standard and Advanced views.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@300;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* Layout: a field guide. Sticky header with the Standard/Advanced switch, a contents rail on wide screens,
+   one reading column of control cards; linked terms are highlighted like a marked-up PDF. */
+:root {
+  --bg: #0a0c1c; --bg-2: #10132a; --panel: #151935; --line: rgba(167,139,250,.20);
+  --text: #e8e9f6; --muted: #a3a7c7; --accent: #a78bfa; --aurora: #5eead4;
+  --mark: rgba(167,139,250,.16); --mark-hover: rgba(167,139,250,.32); --flash: rgba(94,234,212,.22);
+  --chip: #1b2045; --warn: #f5c56b;
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --display: "Outfit", "Inter", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) {
+  --bg: #f6f5fb; --bg-2: #eceaf6; --panel: #ffffff; --line: rgba(92,72,180,.18);
+  --text: #1b1a33; --muted: #5d5b7e; --accent: #6a4fd8; --aurora: #0f8b7d;
+  --mark: rgba(106,79,216,.10); --mark-hover: rgba(106,79,216,.22); --flash: rgba(15,139,125,.18);
+  --chip: #eeeaff; --warn: #9a6500; color-scheme: light; } }
+:root[data-theme="light"] {
+  --bg: #f6f5fb; --bg-2: #eceaf6; --panel: #ffffff; --line: rgba(92,72,180,.18);
+  --text: #1b1a33; --muted: #5d5b7e; --accent: #6a4fd8; --aurora: #0f8b7d;
+  --mark: rgba(106,79,216,.10); --mark-hover: rgba(106,79,216,.22); --flash: rgba(15,139,125,.18);
+  --chip: #eeeaff; --warn: #9a6500; color-scheme: light; }
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 84px); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16.5px/1.65 var(--font); -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+a { color: var(--accent); }
+h1, h2, h3 { font-family: var(--display); line-height: 1.15; text-wrap: balance; margin: 0; }
+code, kbd { font-family: var(--mono); font-size: .86em; }
+kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 0 .35em; background: var(--bg-2); }
+:focus-visible { outline: 2px solid var(--aurora); outline-offset: 2px; border-radius: 4px; }
+
+/* header */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.top-in { max-width: 1180px; margin: 0 auto; display: flex; align-items: center; gap: 14px; min-height: 62px; flex-wrap: wrap; padding-block: 8px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
+.brand img { width: 30px; height: 30px; }
+.brand span { font-family: var(--display); font-weight: 500; letter-spacing: .06em; font-size: 1.02rem; }
+.brand small { color: var(--muted); font-family: var(--font); letter-spacing: 0; font-size: .8rem; margin-left: 4px; }
+.spacer { flex: 1; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--bg-2); }
+.seg button { font: 500 .88rem var(--font); color: var(--muted); background: none; border: 0; border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
+.search { position: relative; }
+.search input { font: .92rem var(--font); color: var(--text); background: var(--bg-2); border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; width: 210px; max-width: 46vw; }
+.search input::placeholder { color: var(--muted); }
+.menu-btn { display: none; font: 500 .88rem var(--font); background: none; color: var(--text); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+
+/* body layout */
+.shell { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 44px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 120px; }
+nav.toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 86px); align-self: start; max-height: calc(100vh - 110px); overflow: auto; font-size: .9rem; }
+nav.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
+nav.toc a { display: block; color: var(--muted); text-decoration: none; padding: 4px 10px; border-radius: 7px; }
+nav.toc a:hover { color: var(--text); background: var(--mark); }
+nav.toc a.on { color: var(--text); background: var(--mark-hover); }
+nav.toc .sub a { padding-left: 22px; font-size: .84rem; }
+nav.toc .sub { display: none; }
+nav.toc li.open .sub { display: grid; }
+.toc-h { font: 600 .72rem var(--font); letter-spacing: .16em; text-transform: uppercase; color: var(--aurora); margin: 0 10px 10px; }
+
+main { min-width: 0; max-width: 760px; }
+.hero { padding-bottom: 26px; border-bottom: 1px solid var(--line); margin-bottom: 14px; position: relative; }
+.eyebrow { font: 600 .74rem var(--font); letter-spacing: .18em; text-transform: uppercase; color: var(--aurora); margin-bottom: 10px; }
+.hero h1 { font-weight: 300; font-size: clamp(2.2rem, 6vw, 3.4rem); letter-spacing: .03em; }
+.hero p { color: var(--muted); margin: 12px 0 0; max-width: 60ch; }
+.mode-note { margin-top: 16px; font-size: .9rem; padding: 10px 14px; border-radius: 10px; background: var(--bg-2); border: 1px solid var(--line); color: var(--muted); }
+.mode-note b { color: var(--text); }
+.moon { position: absolute; right: 0; top: 4px; width: 74px; height: 74px; opacity: .9; }
+
+section.ch { padding-top: 34px; }
+section.ch > h2 { font-size: clamp(1.5rem, 3.6vw, 2rem); font-weight: 500; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+section.ch > h2 .pg { font: 600 .7rem var(--font); letter-spacing: .14em; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px; }
+.intro { margin-top: 12px; }
+.intro p, .card p { margin: 0 0 .8em; }
+.steps { padding-left: 1.3em; margin: 0 0 1em; display: grid; gap: 6px; }
+.flow { font-size: .92rem; background: var(--bg-2); border-radius: 10px; padding: 12px 14px; border: 1px solid var(--line); }
+table.kv { width: 100%; border-collapse: collapse; font-size: .93rem; margin: 6px 0 14px; }
+table.kv td { border-top: 1px solid var(--line); padding: 8px 10px 8px 0; vertical-align: top; }
+table.kv td:first-child { width: 38%; color: var(--text); font-weight: 500; }
+.tbl { overflow-x: auto; }
+
+/* marked-up terms, like highlighted links in a PDF */
+a.t { color: inherit; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1.5px; text-underline-offset: 3px;
+  background: var(--mark); border-radius: 3px; padding: 0 2px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+a.t:hover { background: var(--mark-hover); }
+
+/* control cards */
+.cards { display: grid; gap: 14px; margin-top: 18px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px 16px; min-width: 0; scroll-margin-top: 90px; }
+.card.flash { animation: flash 1.6s ease-out; }
+@keyframes flash { 0%, 30% { box-shadow: 0 0 0 3px var(--aurora); background: color-mix(in srgb, var(--panel) 80%, var(--aurora)); } 100% { box-shadow: 0 0 0 0 transparent; } }
+.card h3 { font-size: 1.22rem; font-weight: 500; }
+.meta { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: .82rem; color: var(--muted); margin: 6px 0 12px; font-variant-numeric: tabular-nums; }
+.meta b { color: var(--text); font-weight: 500; }
+.tech { font-family: var(--mono); font-size: .78rem; color: var(--muted); }
+.needs { font-size: .88rem; border-left: 3px solid var(--warn); padding: 2px 0 2px 10px; margin: 0 0 12px; color: var(--text); }
+.needs::before { content: "Wakes up when: "; font-weight: 600; color: var(--warn); }
+.shine { border-top: 1px dashed var(--line); margin-top: 6px; padding-top: 10px; font-size: .88rem; }
+.shine .lbl { font: 600 .7rem var(--font); letter-spacing: .14em; text-transform: uppercase; color: var(--aurora); margin-right: 6px; }
+.uni { color: var(--text); margin-right: 6px; }
+.chips { display: inline-flex; flex-wrap: wrap; gap: 6px; vertical-align: middle; }
+a.chip { text-decoration: none; color: var(--text); background: var(--chip); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; font-size: .82rem; }
+a.chip:hover { border-color: var(--accent); }
+a.chip i { font-style: normal; color: var(--muted); margin-left: 4px; }
+.modtbl { font-size: .86rem; margin: 4px 0 12px; }
+
+/* mode switching */
+body.std .adv-only { display: none; }
+body.adv .std-only { display: none; }
+
+/* presets */
+.cat { margin-top: 22px; }
+.cat h3 { font-size: 1rem; letter-spacing: .14em; font-weight: 600; color: var(--muted); margin-bottom: 8px; }
+.plist { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 10px; }
+.preset { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; min-width: 0; scroll-margin-top: 90px; }
+.preset.flash { animation: flash 1.6s ease-out; }
+.preset h4 { margin: 0; font: 500 1rem var(--display); }
+.preset h4 small { font: .72rem var(--mono); color: var(--muted); margin-left: 6px; }
+.preset p { margin: 4px 0 8px; font-size: .88rem; color: var(--muted); }
+.preset .chips a.chip { font-size: .76rem; padding: 1px 8px; }
+.preset dl { display: grid; grid-template-columns: auto 1fr; gap: 1px 12px; margin: 8px 0 0; font-size: .78rem; font-variant-numeric: tabular-nums; }
+.preset dt { color: var(--muted); } .preset dd { margin: 0; }
+
+.empty { color: var(--muted); padding: 20px 0; display: none; }
+/* back button */
+.back { position: fixed; right: max(18px, calc(env(safe-area-inset-right, 0px) + 18px)); bottom: calc(env(safe-area-inset-bottom, 0px) + 18px); z-index: 30;
+  font: 600 .9rem var(--font); color: var(--bg); background: var(--aurora); border: 0; border-radius: 999px; padding: 10px 16px; cursor: pointer;
+  box-shadow: 0 6px 22px rgba(0,0,0,.28); }
+footer { margin-top: 56px; border-top: 1px solid var(--line); padding-top: 18px; font-size: .84rem; color: var(--muted); }
+
+@media (max-width: 920px) {
+  .shell { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  nav.toc { position: fixed; z-index: 25; top: 0; bottom: 0; left: 0; width: min(84vw, 300px); max-height: none; background: var(--bg-2);
+    padding: calc(env(safe-area-inset-top, 0px) + 76px) 10px calc(env(safe-area-inset-bottom, 0px) + 20px) max(10px, env(safe-area-inset-left, 0px));
+    transform: translateX(-102%); transition: transform .2s ease; border-right: 1px solid var(--line); }
+  body.toc-open nav.toc { transform: none; }
+  .menu-btn { display: inline-block; }
+  .moon { display: none; }
+}
+@media (max-width: 560px) {
+  .top-in { gap: 8px 10px; }
+  .search { order: 5; flex-basis: 100%; }
+  .search input { width: 100%; max-width: none; }
+  .brand small { display: none; }
+  .card { padding: 15px 15px 13px; }
+  table.kv td:first-child { width: 42%; }
+}
+</style>
+
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../../"><img src="../../assets/logo.svg" alt="CRTTek"><span>WOLFPAK<small>Manual</small></span></a>
+    <div class="spacer"></div>
+    <button class="menu-btn" id="menuBtn" aria-controls="toc" aria-expanded="false">Contents</button>
+    <div class="seg" role="group" aria-label="Detail level">
+      <button id="mStd" aria-pressed="true">Standard</button>
+      <button id="mAdv" aria-pressed="false">Advanced</button>
+    </div>
+    <div class="search"><input id="q" type="search" placeholder="Find a control or preset" aria-label="Find a control or preset"></div>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="toc" id="toc" aria-label="Contents"><div class="toc-h">Contents</div><ol id="tocList"></ol></nav>
+  <main id="main">
+    <div class="hero">
+      <svg class="moon" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="mg" cx="40%" cy="38%" r="70%"><stop offset="0" stop-color="var(--aurora)" stop-opacity=".9"/><stop offset="1" stop-color="var(--accent)" stop-opacity=".55"/></radialGradient></defs><circle cx="50" cy="50" r="44" fill="none" stroke="var(--line)" stroke-width="1"/><path d="M62 16a36 36 0 1 0 22 52A30 30 0 0 1 62 16z" fill="url(#mg)"/></svg>
+      <div class="eyebrow">CRTTek · Wolfpak 1.13 (beta)</div>
+      <h1>The Wolfpak field guide</h1>
+      <p>Every control on every page, what it does, and the factory presets where you can hear it best. Tap any highlighted word to jump to it.</p>
+      <div class="mode-note std-only"><b>Standard</b> view: what you need to play. Switch to <b>Advanced</b> at the top for the technical detail behind each control.</div>
+      <div class="mode-note adv-only"><b>Advanced</b> view: signal flow, ranges, curves and how controls interact. Switch to <b>Standard</b> for the short version.</div>
+    </div>
+    <div id="content"></div>
+    <p class="empty" id="empty">Nothing matches that search.</p>
+    <footer>Wolfpak by CRTTek. Questions or ideas: support@crttek.com or crttek.com/support. This manual covers version 1.13; controls marked "Wakes up when" only change the sound once the named condition is met.</footer>
+  </main>
+</div>
+<button class="back" id="back" hidden>&larr; Back</button>
+
+<script>
+// Wolfpak manual content. Markup in text: [[id]] or [[id|label]] links a control card or a section;
+// {{Preset Name}} links a preset. std = Standard text, adv = Advanced text.
+// shine: {u: "universal note" (optional), p: [[preset, note], ...]}. needs: what wakes the control up.
+const CHAPTERS = [
+{ id: "start", title: "Start here", kind: "text",
+  std: `<p>Wolfpak plays every note as a whole wolf family instead of a single oscillator. Two [[parents]] sing the note, [[pups]] play an octave above, [[elders]] arrive an octave below, and up to four extra howlers join as the [[packsize|pack]]. A [[howl]] shapes all of them like an open mouth shaping a vowel.</p>
+<ol class="steps">
+<li><b>Open it.</b> Load Wolfpak as a VST3 instrument in your DAW, run the standalone app, or load it on a track on the MPC.</li>
+<li><b>Pick a sound.</b> Use the arrows by the preset name, or click the name to browse categories. See [[presets|Presets]].</li>
+<li><b>Shape it on HOME.</b> Drag across the picture: left and right is [[howl|Howl]], up and down is [[moon|Moon]].</li>
+<li><b>Tear the pack apart.</b> Turn up [[discord|Discord]], then try the Tear and Reunite settings of [[dmotion|Motion]].</li>
+<li><b>Save it.</b> Click the preset name, then <i>Save current sound...</i></li>
+</ol>
+<p>Every underlined word in this manual is a link. Tap it to jump to that control or section, and use <b>Back</b> (bottom right) to return to where you were.</p>`,
+  adv: `<p>Wolfpak is a 10-voice polyphonic synth. Each voice holds up to nine oscillators: two [[parents]] detuned by [[bond]], up to four [[packsize|pack]] howlers spread by [[disharm|Disharmony]], two triangle [[pups]] at twice the pitch and one sine [[elders|elder]] at half the pitch. The same engine source code runs on Windows (VST3 and standalone), the MPC and Android, so a preset sounds the same everywhere.</p>
+<p class="flow">Per voice: (parents + pack + pups) &rarr; 12 dB/oct low-pass [[cutoff|filter]] &rarr; howl formant band-pass blended in &rarr; amp ADSR, then the elders are added after the filter with their own envelope.<br>Master: voices &rarr; [[chorus|Chorus]] &rarr; [[echo|Echo]] &rarr; [[valley|Valley]] reverb &rarr; [[vol|Volume]] &rarr; tanh soft saturation &rarr; L/R.</p>
+<p>Modulation is computed per voice every 32 samples (about 0.7 ms at 44.1 kHz). Filter and pitch changes glide across each 32-sample step, so fast envelopes, LFOs and CC74 sweeps don't zipper. Triangle, saw and square come from band-limited wavetables (22 tables half an octave apart, harmonics kept under 20 kHz or 0.47 &times; the sample rate), so high notes don't alias.</p>
+<p>Parameters are saved by id, not position, so old projects keep working as controls are added. On the MPC the first 16 parameters are the default Q-Links: Volume, Howl, Cutoff, Resonance, Parents, Pups, Elders, Pack Size, Attack, Release, Valley, Echo, Lament, Scoop, Glide and Moon.</p>` },
+
+{ id: "everywhere", title: "Using the screen", kind: "text",
+  std: `<table class="kv"><tbody>
+<tr><td>Drag a knob up or down</td><td>Changes the value. Hold <kbd>Shift</kbd> for fine moves.</td></tr>
+<tr><td>Mouse wheel over a knob</td><td>Steps the value.</td></tr>
+<tr><td>Double-click a knob</td><td>Back to its default.</td></tr>
+<tr><td>Right-click a knob</td><td>Type an exact value (for example <code>2.4k</code>), reset it, or MIDI-learn it.</td></tr>
+<tr><td>Rest the mouse on a control</td><td>A one-line tip on what it does.</td></tr>
+<tr><td>&#9664; / &#9654; by the preset name</td><td>Previous or next factory preset.</td></tr>
+<tr><td>Click the preset name</td><td>The preset menu. See [[presets|Presets]].</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd></td><td>Undo and redo.</td></tr>
+<tr><td><b>A</b> / <b>B</b></td><td>Flip between two versions of your sound to compare them.</td></tr>
+<tr><td>Click the WOLFPAK name</td><td>Window size (75% to 200%), update check and License.</td></tr>
+</tbody></table>
+<p>The pages are HOME, [[ch-discord|DISCORD]], [[ch-family|FAMILY]], [[ch-howl|HOWL]], [[ch-space|SPACE]], [[ch-motion|MOTION]] and [[ch-mod|MOD]]. The chapters below follow the same order.</p>`,
+  adv: `<p>MIDI learn maps one CC to one parameter. Right-click a knob, choose MIDI learn, then move a control on your keyboard. Mappings are stored per user in <code>%APPDATA%\\CRTTek\\Wolfpak\\midilearn.txt</code> and shared by the plugin and the standalone app. Learned CCs sit on top of the fixed CC map in [[midi|MIDI]].</p>
+<p>Typed values accept unit suffixes such as <code>k</code> for thousands, so <code>2.4k</code> on Cutoff means 2400 Hz. Undo history and A/B are kept per plugin instance and are not saved with the project.</p>` },
+
+{ id: "ch-home", title: "HOME and the four macros", kind: "params", page: "HOME",
+  std: `<p>HOME holds the controls you reach for while playing. Dragging across the picture moves two of them at once: left and right is [[howl]], up and down is [[moon]]. The knobs below are [[cutoff]], [[valley]], [[discord]] and [[vol|Volume]].</p><p>The four macros are Howl, Moon, Discord and Cutoff. Each is one gesture that changes several things at once.</p>`,
+  adv: `<p>The XY picture writes the same Howl and Moon parameters as their knobs, so automation and MIDI learn treat it as two ordinary controls. The live glow on HOME follows output level, howl amount and how many voices sound, plus Discord Live (how torn the loudest held note is right now). These read-outs are not automatable.</p>`,
+  params: ["howl", "moon", "vol"] },
+
+{ id: "ch-discord", title: "DISCORD", kind: "params", page: "DISCORD",
+  std: `<p>Discord pulls the pack out of tune. Use it as a fixed amount of grit, or let [[dmotion|Motion]] tear a held chord apart over time and snap it back when you play the next one.</p>`,
+  adv: `<p>Discord works on any preset because extra howlers join as it rises, even at Pack Size 0. It reshapes the pack's tuning per voice at control rate. The tear amount can also be a mod-matrix [[mdst|destination]], so velocity, pressure or an LFO can tear individual notes.</p>`,
+  params: ["discord", "dmotion", "dtime", "dsync", "ddiv", "chordpull", "disharm"] },
+
+{ id: "ch-family", title: "FAMILY", kind: "params", page: "FAMILY",
+  std: `<p>FAMILY sets who is in the pack and how loud each member is, plus how the synth responds to your playing.</p>`,
+  adv: `<p>Level stages per voice: parents 0.45 &times; Parents, each pack howler 0.32 &times; Parents, pups 0.35 &times; Pups, elder 0.7 &times; Elders. The whole voice is then scaled by velocity through [[urgency]] and by any Volume modulation.</p>`,
+  params: ["parents", "bond", "pwave", "packsize", "pups", "play", "pupdecay", "disperse", "elders", "takedown", "mode", "glide", "bend", "urgency"] },
+
+{ id: "ch-howl", title: "HOWL, filter and envelopes", kind: "params", page: "HOWL",
+  std: `<p>The HOWL page is about the voice of each wolf: how the mouth opens, how the pitch rises into the note, the vibrato that grows as you hold it, and the droop when you let go. The filter and volume envelope live here too.</p>`,
+  adv: `<p>The howl is a mono state-variable band-pass (Q set by a fixed 0.72 resonance) fed mostly from the low-passed signal, then mixed back while the dry path is reduced by up to 60%. It is skipped when neither howl nor breath is audible, which saves CPU on the MPC.</p>`,
+  params: ["howltime", "scoop", "muzzle", "lament", "lamrate", "grief", "voiceprint", "cutoff", "reso", "envamt", "fdec", "atk", "dec", "sus", "rel"] },
+
+{ id: "ch-space", title: "SPACE", kind: "params", page: "SPACE",
+  std: `<p>SPACE places the pack in a landscape: chorus, a tempo-synced echo, and the Valley reverb. [[moon]] is here too, because it mostly moves these.</p>`,
+  adv: `<p>The effects run in series after the voices are summed: chorus, then echo, then reverb. Echo keeps its tail for 6 s and Valley for 13 s after their mix reaches zero, then they stop using CPU.</p>`,
+  params: ["valley", "valleysize", "chorus", "echo", "echotime", "echofb", "territory"] },
+
+{ id: "ch-motion", title: "MOTION", kind: "params", page: "MOTION",
+  std: `<p>MOTION has the main LFO, a slow or fast wobble you can send to pitch, filter and howl, plus breath noise, velocity brightness and tuning.</p>`,
+  adv: `<p>LFO 1 is global: one oscillator shared by all voices, so every note wobbles together. For a per-note feel, use Random or Velocity in the [[ch-mod|mod matrix]] instead.</p>`,
+  params: ["lfoshape", "lfosync", "lforate", "lfodiv", "lfopitch", "lfofilt", "lfohowl", "breath", "velbright", "tune", "octave", "howlsync"] },
+
+{ id: "ch-mod", title: "MOD and MPE", kind: "params", page: "MOD",
+  std: `<p>MOD lets you wire things up yourself. Three slots each take a source (what moves), an optional via (what scales it), a destination (what gets moved) and an amount. The page also has a second LFO and MPE support.</p>`,
+  adv: `<p>Each slot computes Source &times; Via &times; Amount per voice at control rate and adds it to its destination. Slots that target the same destination add together. A slot whose Source is Off, or whose Amount is 0, costs nothing.</p>`,
+  params: ["lfo2shape", "lfo2rate", "msrc", "mvia", "mdst", "mamt", "mpe", "mpebend"] },
+
+{ id: "presets", title: "Presets", kind: "presets",
+  std: `<p>Click the preset name to open the menu:</p>
+<ul>
+<li><b>&#9733; FAVORITES</b>: the sounds you starred.</li>
+<li><b>PAD, LEAD, BASS, KEYS, ATMOS, FX, INIT</b>: the 83 factory sounds by category.</li>
+<li><b>USER</b>: your saved sounds, plus <i>Open presets folder</i>.</li>
+<li><b>Search...</b>: type part of a name or a category, such as <i>bass</i>, <i>moon</i> or <i>discord</i>.</li>
+<li><b>Save current sound...</b>: name it and it is saved in <code>Documents\\CRTTek\\Wolfpak\\Presets</code>.</li>
+<li><b>&#9733; Add to favorites</b> / <b>&#9734; Remove</b>: stars the current sound.</li>
+</ul>
+<p>On the MPC, use the MPC's own program save. The factory presets are the same on every platform. Each preset below lists the controls it leans on. Tap one to read about it.</p>`,
+  adv: `<p>User presets are <code>.wolfpreset</code> files that the app and the plugin share, and you can copy them to another PC. A factory preset is the default value of every control plus the overrides listed under each preset below. INIT Wolf is the plainest starting point: no howl, pups, elders or pack, filter fully open, no effects. Preset numbers never change (new presets are appended), so CC3 and Program Change numbers in old projects still pick the same sound.</p>` },
+
+{ id: "midi", title: "MIDI and expression", kind: "text",
+  std: `<table class="kv"><tbody>
+<tr><td>Mod wheel (CC1)</td><td>More [[howl]], and opens the mouth</td></tr>
+<tr><td>CC3</td><td>Selects a factory preset (0 to 127 spread across the list). Use this on the MPC, which uses Program Change to switch tracks.</td></tr>
+<tr><td>CC11</td><td>Expression (volume)</td></tr>
+<tr><td>CC12</td><td>[[moon]]</td></tr>
+<tr><td>CC64</td><td>Sustain pedal</td></tr>
+<tr><td>CC71</td><td>[[reso|Resonance]] offset</td></tr>
+<tr><td>CC74</td><td>[[cutoff]] offset (64 = none)</td></tr>
+<tr><td>CC91</td><td>[[valley]]</td></tr>
+<tr><td>CC93</td><td>[[chorus]]</td></tr>
+<tr><td>CC94</td><td>[[echo]]</td></tr>
+<tr><td>Pitch bend</td><td>Follows [[bend|Bend Range]]</td></tr>
+<tr><td>Channel aftertouch</td><td>Deeper [[lament]] (vibrato)</td></tr>
+<tr><td>Poly aftertouch</td><td>That one note howls harder</td></tr>
+<tr><td>Program Change</td><td>Selects a factory preset (desktop)</td></tr>
+</tbody></table>`,
+  adv: `<table class="kv"><tbody>
+<tr><td>CC1 mod wheel</td><td>Adds 0 to 100% to the howl mix and raises the formant up to 7 semitones. It still acts on presets whose Howl is near full.</td></tr>
+<tr><td>CC3</td><td>Preset = value &times; 83 / 128.</td></tr>
+<tr><td>CC11</td><td>Multiplies the output gain by value/127, but only after the first CC11 arrives, so a controller that never sends it leaves the level alone. Reset All Controllers (CC121) clears it.</td></tr>
+<tr><td>CC12, CC91, CC93, CC94</td><td>Write the Moon, Valley, Chorus and Echo parameters directly (0 to 127 &rarr; 0 to 100%), so the knobs move and the host sees the change.</td></tr>
+<tr><td>CC71</td><td>Adds &plusmn;50% to Resonance around 64.</td></tr>
+<tr><td>CC74</td><td>&plusmn;3 octaves of cutoff around 64. With [[mpe|MPE]] on, CC74 on a member channel is that note's slide instead.</td></tr>
+<tr><td>Channel aftertouch</td><td>Up to +1 semitone of Lament depth for all notes, and the Pressure source in the mod matrix.</td></tr>
+<tr><td>Poly aftertouch</td><td>For that note only: howl +60%, formant up 5 semitones, Lament +0.8 semitone, more breath. Smoothed so it never clicks.</td></tr>
+<tr><td>Sustain</td><td>Holds released notes in Poly; in Mono and Legato the last note is held until the pedal lifts.</td></tr>
+</tbody></table>` },
+
+{ id: "standalone", title: "Standalone app", kind: "text",
+  std: `<table class="kv"><tbody>
+<tr><td><kbd>A W S E D F T G Y H U J K O L P</kbd></td><td>Play C to D# on the computer keyboard (white and black keys). Click the screen first.</td></tr>
+<tr><td><kbd>Z</kbd> / <kbd>X</kbd></td><td>Octave down / up</td></tr>
+<tr><td>Audio menu</td><td>Choose the output device</td></tr>
+<tr><td>MIDI menu</td><td>All MIDI inputs, or one keyboard</td></tr>
+<tr><td>Help &gt; All notes off</td><td>Stops stuck notes</td></tr>
+<tr><td>Help &gt; Check for updates</td><td>Automatic check on or off, or check now</td></tr>
+<tr><td>View &gt; Window size</td><td>75% to 200%</td></tr>
+<tr><td>Help &gt; License</td><td>Opens the license at crttek.com</td></tr>
+</tbody></table>
+<p>When a newer version is out, an <b>UPDATE</b> button appears. It downloads the Windows installer.</p>`,
+  adv: `<p>The standalone app and the VST3 run the same engine and share user presets and MIDI-learn mappings. With "All MIDI inputs" selected, every connected keyboard plays, so a controller keyboard and a pad controller can be used together. The update check runs in the background and never blocks audio.</p>` },
+];
+
+// Mod matrix tables used by the Src/Via/Dest cards
+const MOD_SOURCES = [["Off", "Nothing (Via: no scaling)"], ["LFO 1", "&minus;1 to +1, the MOTION LFO"], ["LFO 2", "&minus;1 to +1, the MOD page LFO"], ["Velocity", "0 to 1, how hard the note was played"], ["Mod Wheel", "0 to 1"], ["Pressure", "0 to 1, channel or per-note aftertouch, whichever is higher"], ["Slide", "0 to 1 (0.5 at rest), MPE CC74"], ["Filter Env", "0 to 1, the filter envelope's current level"], ["Random", "&minus;1 to +1, a new value for every note"], ["Key", "&minus;1 to +1 from C2 to C6, 0 at C4"]];
+const MOD_DESTS = [["Pitch", "12 semitones"], ["Cutoff", "4 octaves"], ["Resonance", "50%"], ["Howl", "100% of howl mix"], ["Muzzle", "2 octaves of mouth"], ["Discord", "100% tear"], ["Volume", "24 dB"], ["Breath", "100%"], ["Lament", "1 semitone more vibrato"]];
+
+const PARAMS = {
+// ---------------------------------------------------------------- HOME
+howl: { name: "Howl", range: "0 to 100%", def: "25%", where: "HOME picture (left/right), HOWL", tech: "id howl · CC1 adds to it",
+  std: `How open the wolves' mouths are. Low values sound like a plain synth. High values sound vocal, like a long "ooo" opening to "aah". This is the heart of Wolfpak's character.`,
+  adv: `Sets the mix of the formant band-pass. The effective howl is (Howl + mod wheel + 0.6 &times; pressure + 0.2 &times; Discord tear + LFO>Howl &times; LFO + mod) &times; a velocity factor from [[urgency]], clamped to 0..1. As it rises the dry signal is pulled down by up to 60% and the throat is fed 25% raw and 75% low-passed signal, so [[cutoff]] still shapes howl-heavy sounds. The vowel colour is set by [[muzzle]] and how fast the mouth opens by [[howltime|Howl Time]].`,
+  shine: { u: "Works on every sound.", p: [["ATMOS Howling Valley", "90%"], ["LEAD Lone Howl", "85%"], ["PAD Vowel Choir", "85%"], ["ATMOS Separation", "80%"], ["PAD Moon Choir", "75%"], ["ATMOS Frozen Wind", "90%"]] } },
+moon: { name: "Moon", range: "0 to 100%", def: "0%", where: "HOME picture (up/down), SPACE", tech: "id moon · CC12",
+  std: `The distance macro. Turn it up and the pack moves from near and dry to far away and haunting: more reverb, echo and chorus, a deeper vibrato and a darker tone. It adds to your own settings, so it works on top of any preset.`,
+  adv: `Moon adds on top of the other knobs rather than replacing them. At 100% it adds +55% [[valley]] mix, +25% [[echo]] mix, +25% [[echofb|echo feedback]] (capped at 92%), +30% [[chorus]], +0.35 semitone of [[lament]] depth and &minus;1.5 octaves of [[cutoff]], and it multiplies the reverb decay by up to 2.5&times; (capped at 16 s) with more damping. Because it raises the effect mixes, it also wakes up Echo Time, Echo Fbk and Valley Size on presets where those were silent.`,
+  shine: { u: "Works on every sound.", p: [["ATMOS Far Ridge", "80%"], ["ATMOS Old Bones", "60%"], ["ATMOS Storm Pack", "55%"], ["ATMOS Torn Sky", "50%"], ["PAD Dark Timber", "45%"]] } },
+vol: { name: "Volume", range: "&minus;40 to +6 dB", def: "&minus;6 dB", where: "HOME", tech: "id vol · CC11 expression scales it",
+  std: `Output level. Presets are levelled to sound about equally loud, so you rarely need to touch it except to fit the mix.`,
+  adv: `Gain smoothed over 10 ms, applied before a tanh soft saturator on the output. Above about 0 dB loud chords start to saturate gently instead of clipping. CC11 expression and the mod matrix Volume destination (&plusmn;24 dB) work on top of it.`,
+  shine: { u: "Universal." } },
+
+// ---------------------------------------------------------------- DISCORD
+discord: { name: "Discord", range: "0 to 100%", def: "0%", where: "HOME, DISCORD", tech: "id discord · mod destination",
+  std: `How far the pack tears apart. Low amounts add a gentle shimmer, high amounts sound like wolves who refuse to agree. Extra howlers join as you turn it up, and the howl gets harder.`,
+  adv: `The tear d (0..1) is shaped by d<sup>1.5</sup> (gentle at first, wild at the top). At full tear it adds +30 cents to [[bond]] and +40 cents to [[disharm|Disharmony]], fades in howlers up to 4 regardless of [[packsize|Pack Size]] (with level compensation 1/&radic;(1 + 0.3 &times; added)), adds a slow drift of up to &plusmn;9 cents at 0.11 to 0.23 Hz per howler, and adds 0.2 to the howl mix. [[dmotion|Motion]] scales d over time. At 0 every wolf is in tune.`,
+  shine: { u: "Works on any sound.", p: [["PAD The Fracture", "100%, Tear"], ["PAD The Reunion", "90%, Reunite"], ["PAD Quarrel", "100%"], ["PAD Homecoming", "100%"], ["ATMOS Torn Sky", "80%, Static"], ["PAD Grinding Pack", "65% with Chord Pull"]] } },
+dmotion: { name: "Motion", range: "Static, Tear, Reunite", def: "Static", where: "DISCORD", tech: "id dmotion",
+  std: `How Discord moves over time. <b>Static</b> holds it steady. <b>Tear</b> starts each chord in tune and tears it apart while you hold it; any new note snaps the whole pack back in tune. <b>Reunite</b> starts each note torn and lets it settle into tune.`,
+  adv: `The tear is multiplied by a smoothstep curve x&sup2;(3 &minus; 2x), x = time since the motion restarted / [[dtime|Motion Time]] (Tear: rising, Reunite: falling). In Tear, every note-on resets the timer of all voices, which is what makes the held chord snap back. In Reunite only the new note restarts. In Static the tear is constant.`,
+  needs: "Hear it with [[discord|Discord]] above 0.",
+  shine: { p: [["PAD The Fracture", "Tear"], ["PAD Long Night", "Tear"], ["LEAD Rival", "Tear"], ["PAD The Reunion", "Reunite"], ["ATMOS Far Ridge", "Reunite"], ["PAD Homecoming", "Reunite"], ["FX Pack Riser", "Tear"]] } },
+dtime: { name: "Motion Time", range: "50 ms to 20 s", def: "2 s", where: "DISCORD", tech: "id dtime",
+  std: `How long a Tear or Reunite takes. Short times make stabs that sour quickly; long times make chords that drift apart slowly.`,
+  adv: `Logarithmic. Replaced by [[ddiv|Motion Div]] when [[dsync|Motion Sync]] is on. The minimum effective time is 20 ms.`,
+  needs: "Needs Motion set to Tear or Reunite, Discord above 0, and Motion Sync off.",
+  shine: { p: [["PAD Long Night", "8 s"], ["ATMOS Far Ridge", "6 s"], ["PAD The Fracture", "4 s"], ["PAD The Reunion", "3 s"], ["LEAD Rival", "1.2 s"], ["PAD Quarrel", "0.9 s"]] } },
+dsync: { name: "Motion Sync", range: "Off / On", def: "Off", where: "DISCORD", tech: "id dsync",
+  std: `Times the Tear or Reunite to your song's tempo instead of in seconds. With it on, set the length with Motion Div.`,
+  adv: `Uses the host tempo, or 120 BPM when the host reports none (the MPC and standalone app follow their own tempo or clock).`,
+  needs: "Needs Motion set to Tear or Reunite and Discord above 0.",
+  shine: { p: [["FX Pack Riser", "2 bars"], ["PAD Homecoming", "1 bar"]] } },
+ddiv: { name: "Motion Div", range: "1/64 to 2 bars", def: "1 bar", where: "DISCORD", tech: "id ddiv",
+  std: `The note length a synced Tear or Reunite takes. One bar means a chord resolves exactly by the next downbeat.`,
+  adv: `Converted to seconds at the current tempo once per audio block, so tempo changes are followed.`,
+  needs: "Needs Motion Sync on, Motion set to Tear or Reunite, and Discord above 0.",
+  shine: { p: [["FX Pack Riser", "2 bars"], ["PAD Homecoming", "1 bar"]] } },
+chordpull: { name: "Chord Pull", range: "0 to 100%", def: "0%", where: "DISCORD", tech: "id chordpull",
+  std: `Makes chords grind against themselves. As the pack tears, each wolf leans toward the detune that clashes hardest with the other notes you are holding. The parents stay on the note, so the chord still reads. At Discord 0 everything is still in tune.`,
+  adv: `When the held chord changes, each voice runs a roughness search (Plomp&ndash;Levelt / Sethares model, first 4 partials of each note) over detunes from &minus;100 to +100 cents in 12.5-cent steps against every other held note and its own parents, and picks the 4 roughest targets at least 25 cents apart. Each pack howler then blends from its normal spread toward its target: cents += Chord Pull &times; (tear &times; target &minus; spread). It only works in Poly, and only between different held notes.`,
+  needs: "Needs Discord above 0 and Mode set to Poly. Hold at least two notes.",
+  shine: { p: [["PAD Grinding Pack", "100%"]], u: "Try it on any Discord pad: PAD The Fracture, PAD Long Night, PAD Quarrel." } },
+disharm: { name: "Disharmony", range: "0 to 50 cents", def: "12 cents", where: "DISCORD, FAMILY", tech: "id disharm",
+  std: `The fixed, uneven spread of the extra howlers. They never sing exactly the same pitch, which gives the pack its thick, chorus-like sound.`,
+  adv: `The four howlers sit at +1.00, &minus;1.37, +0.62 and &minus;1.83 &times; Disharmony cents. The uneven ratios stop them beating in step with each other. Discord adds up to 40 cents on top.`,
+  needs: "Needs Pack Size above 0, or Discord above 0.",
+  shine: { p: [["ATMOS Blizzard", "50 ct"], ["FX Pack Signal", "45 ct"], ["ATMOS Howling Valley", "40 ct"], ["LEAD Alpha Myth", "35 ct"], ["PAD The Pack", "32 ct"], ["ATMOS Distant Pack", "30 ct"]] } },
+
+// ---------------------------------------------------------------- FAMILY
+parents: { name: "Parents", range: "0 to 100%", def: "80%", where: "FAMILY", tech: "id parents · MPC Q-Link 5",
+  std: `Level of the two main oscillators that sing the note. The extra pack howlers follow this level too.`,
+  adv: `Gain 0.45 &times; Parents for mother and father and 0.32 &times; Parents for each pack howler. Pups and elders are separate, so lowering Parents makes a sound mostly sub and octave-up.`,
+  shine: { u: "Universal.", p: [["ATMOS Frozen Wind", "30%, mostly breath"], ["BASS Sub Elders", "40%, mostly sub"]] } },
+bond: { name: "Bond", range: "0 to 50 cents", def: "7 cents", where: "FAMILY, DISCORD", tech: "id bond",
+  std: `Detune between the two parents. A little gives warmth and movement; a lot gives a wide, dark beating sound like a reese bass.`,
+  adv: `Mother sits at &minus;Bond/2 and father at +Bond/2 cents, panned &plusmn;25% of [[territory]]. Discord adds up to 30 cents.`,
+  shine: { u: "Universal.", p: [["ATMOS Blizzard", "50 ct"], ["LEAD Alpha Myth", "25 ct"], ["BASS Rival Reese", "22 ct"], ["PAD Long Winter", "18 ct"], ["LEAD Alpha Roar", "18 ct"]] } },
+pwave: { name: "Parent Wave", range: "Sine, Triangle, Saw, Square", def: "Saw", where: "FAMILY", tech: "id pwave",
+  std: `The basic tone of the parents and pack. Sine is soft and pure, Triangle is gentle and woody, Saw is bright and full, Square is hollow and reedy.`,
+  adv: `Triangle, saw and square read band-limited wavetables chosen by pitch; sine is a polynomial approximation (about 0.1% error). The pups are always triangles and the elders always sines, whatever this is set to.`,
+  shine: { u: "Universal.", p: [["PAD Snowfield", "Sine"], ["LEAD Night Whistle", "Sine"], ["PAD Northern Lights", "Triangle"], ["LEAD Lone Howl", "Triangle"], ["BASS Takedown", "Square"], ["PAD Long Winter", "Square"]] } },
+packsize: { name: "Pack Size", range: "0 to 4", def: "2", where: "FAMILY", tech: "id packsize · MPC Q-Link 8",
+  std: `How many extra howlers join the parents. 0 is a lone wolf, clear and focused. 4 is the full pack, wide and lush.`,
+  adv: `Each howler is another oscillator per voice, detuned by [[disharm|Disharmony]] and panned &plusmn;95% or &plusmn;50% of [[territory]]. Discord can bring in howlers beyond this number. On the MPC, 4 howlers on 10-note chords is the heaviest load.`,
+  shine: { u: "Universal.", p: [["PAD The Pack", "4"], ["PAD Beau Geste", "4"], ["PAD Moon Choir", "4"], ["ATMOS Distant Pack", "4"], ["LEAD Lone Howl", "0"]] } },
+pups: { name: "Pups", range: "0 to 100%", def: "35%", where: "FAMILY", tech: "id pups · MPC Q-Link 6",
+  std: `Level of the two playful pups an octave above. They add sparkle, and with a short Pup Decay they become a bright chirp at the start of each note.`,
+  adv: `Two triangle oscillators at 2&times; pitch, the second 3 cents sharp, panned &plusmn;60% of [[territory]]. They have their own envelope: 1 ms attack, decay set by [[pupdecay|Pup Decay]], 35% sustain, release from [[rel|Release]].`,
+  shine: { p: [["KEYS Pup Play", "90%"], ["KEYS The Hunt", "80%"], ["ATMOS Aurora Veil", "80%"], ["PAD Empty Nest", "70%"], ["KEYS Chaser", "70%"]] } },
+play: { name: "Play", range: "0 to 100%", def: "30%", where: "FAMILY", tech: "id play",
+  std: `How much the pups' pitch wanders, like pups that won't sit still. Low is steady, high is restless and shimmering.`,
+  adv: `Each pup gets a random pitch target of up to &plusmn;45 cents &times; Play, renewed every 70 to 120 ms and approached smoothly.`,
+  needs: "Needs Pups above 0.",
+  shine: { p: [["ATMOS Blizzard", "100%"], ["FX Pack Signal", "100%"], ["KEYS Pup Play", "85%"], ["KEYS The Hunt", "60%"], ["PAD First Light", "45%"]] } },
+pupdecay: { name: "Pup Decay", range: "10 ms to 5 s", def: "400 ms", where: "FAMILY", tech: "id pupdecay",
+  std: `How quickly the pups settle. Short gives a chirp at the start of the note (the chasers opening the hunt). Long keeps them singing.`,
+  adv: `The decay time of the pup envelope down to its 35% sustain. Logarithmic.`,
+  needs: "Needs Pups above 0.",
+  shine: { p: [["KEYS The Hunt", "90 ms"], ["KEYS Ice Pluck", "60 ms"], ["FX Pack Signal", "30 ms"], ["PAD Empty Nest", "5 s"], ["PAD First Light", "5 s"]] } },
+disperse: { name: "Disperse", range: "0 to 30 s", def: "0 s (stay)", where: "FAMILY", tech: "id disperse",
+  std: `The pups leave the den while you hold a note. At 0 they stay. At a few seconds a held pad slowly loses its sparkle and gets darker.`,
+  adv: `While the note is held, the pup level falls exponentially with a time constant of 0.4 &times; Disperse. A new note brings them back.`,
+  needs: "Needs Pups above 0.",
+  shine: { p: [["PAD Empty Nest", "8 s"], ["ATMOS Aurora Veil", "12 s"]] } },
+elders: { name: "Elders", range: "0 to 100%", def: "40%", where: "FAMILY", tech: "id elders · MPC Q-Link 7",
+  std: `Level of the heavy sub an octave below. Turn it up for weight. On basses this is often the main sound.`,
+  adv: `One sine at half the pitch with its own envelope (40 ms attack, 600 ms decay, 85% sustain, release from [[rel|Release]]). It is added after the filter and howl, so Cutoff never thins the sub.`,
+  shine: { p: [["BASS Elk Stomp", "100%"], ["BASS Sub Elders", "100%"], ["BASS Deep Den", "100%"], ["BASS Takedown", "90%"], ["ATMOS Old Bones", "90%"], ["PAD Elder Bloom", "85%"]] } },
+takedown: { name: "Takedown", range: "0 to 2000 ms", def: "120 ms", where: "FAMILY", tech: "id takedown",
+  std: `How long the elders wait before they arrive. Short gives a punchy bass. Long lets the low end bloom in after the note starts.`,
+  adv: `A delay in samples before the elder envelope starts. Releasing the note before it ends cancels the elders for that note.`,
+  needs: "Needs Elders above 0.",
+  shine: { p: [["PAD Elder Bloom", "1.2 s"], ["ATMOS Old Bones", "800 ms"], ["PAD The Pack", "450 ms"], ["PAD Dark Timber", "400 ms"], ["KEYS Chaser", "220 ms"]] } },
+mode: { name: "Mode", range: "Poly, Mono, Legato", def: "Poly", where: "FAMILY", tech: "id mode",
+  std: `<b>Poly</b> plays chords. <b>Mono</b> plays one note at a time and restarts it each time. <b>Legato</b> plays one note at a time and glides between overlapping notes without restarting, for smooth lead lines.`,
+  adv: `Poly uses 10 voices with voice stealing. Mono and Legato use one voice and a 16-note stack with last-note priority: release the top note and it returns to the previous held one. Legato retriggers only when no other note is held. Chord Pull needs Poly.`,
+  shine: { u: "Universal.", p: [["LEAD Lone Howl", "Legato"], ["LEAD Ghost Whistle", "Legato"], ["BASS Bison Run", "Legato"], ["LEAD Scout", "Mono"], ["LEAD Pathfinder", "Mono"], ["BASS Elk Stomp", "Mono"]] } },
+glide: { name: "Glide", range: "0 to 2000 ms", def: "0 ms", where: "FAMILY", tech: "id glide · MPC Q-Link 15",
+  std: `Slide time between notes. Fast playing automatically shortens it, so quick lines still land on time.`,
+  adv: `An ease-out curve that arrives exactly on pitch. Its length is the shorter of Glide and 0.4 &times; the time since the previous note (notes within 40 ms count as one chord). In Poly, a new note glides from the last note played.`,
+  shine: { p: [["LEAD Lone Howl", "180 ms"], ["LEAD Night Whistle", "120 ms"], ["LEAD Ridge Call", "90 ms"], ["LEAD Ghost Whistle", "90 ms"], ["BASS Acid Paw", "50 ms"]] } },
+bend: { name: "Bend Range", range: "0 to 24 semitones", def: "2", where: "FAMILY", tech: "id bend",
+  std: `How far the pitch-bend wheel moves the pitch.`,
+  adv: `Applies to channel pitch bend. MPE notes use [[mpebend|MPE Bend]] instead.`,
+  shine: { u: "Universal." } },
+urgency: { name: "Urgency", range: "0 to 100%", def: "60%", where: "FAMILY", tech: "id urgency",
+  std: `How much playing harder changes the sound. At 0 every note is the same. High values make soft notes quiet and gentle and hard notes loud, with a stronger howl.`,
+  adv: `Level = lerp(1, velocity, Urgency). The howl mix is scaled by lerp(1, 0.4 + 1.2 &times; velocity, Urgency), and the formant rises up to 30% with velocity &times; Urgency. [[scoop|Scoop]] depth also grows with velocity, independently of this.`,
+  shine: { u: "Universal.", p: [["KEYS Paw Steps", "100%"], ["KEYS The Hunt", "90%"]] } },
+
+// ---------------------------------------------------------------- HOWL
+howltime: { name: "Howl Time", range: "10 ms to 4 s", def: "600 ms", where: "HOWL", tech: "id howltime",
+  std: `How long the head takes to tilt back: how quickly the mouth opens and the scoop rises. Short is a bark, long is a slow, rising howl.`,
+  adv: `Drives three envelopes: the mouth opening (time constant Howl Time/2, formant from 40% to 100% of [[muzzle]]), the [[scoop]] rise (0.8 &times; Howl Time unless [[howlsync|Howl Sync]] is on) and how fast [[lament]] grows (1.5 &times; Howl Time + 300 ms).`,
+  shine: { u: "Universal.", p: [["ATMOS Frozen Wind", "3 s"], ["ATMOS Howling Valley", "2.5 s"], ["PAD Long Winter", "2.5 s"], ["KEYS Pup Play", "40 ms"], ["FX Single Bark", "40 ms"]] } },
+scoop: { name: "Scoop", range: "0 to 12 semitones", def: "0", where: "HOWL", tech: "id scoop · MPC Q-Link 14",
+  std: `A pitch rise into each note, like a wolf sliding up into its howl. It always lands exactly in tune. Small amounts add a natural yelp; large amounts are dramatic.`,
+  adv: `Depth = Scoop &times; (0.55 + 0.6 &times; velocity), so harder notes yelp deeper. The pitch starts that far below and rises on a curve (1 &minus; x)&sup2; over the scoop time, which is never more than 35% of the time between notes, so fast lines stay in tune.`,
+  shine: { p: [["FX Pack Signal", "12 st"], ["ATMOS Howling Valley", "7 st"], ["PAD The Pack", "5 st"], ["LEAD Lone Howl", "5 st"], ["ATMOS Separation", "4 st"]] } },
+muzzle: { name: "Muzzle", range: "200 to 3000 Hz", def: "900 Hz", where: "HOWL", tech: "id muzzle",
+  std: `The vowel colour of the howl. Low is a dark "ooo", the middle is "aah", high is a thin, whistling "eee".`,
+  adv: `The centre frequency of the formant band-pass when the mouth is fully open. It moves with [[voiceprint]] (&plusmn;35% per note), velocity, mod wheel (+7 st), pressure (+5 st), LFO>Howl (&plusmn;9.6 st) and the Muzzle mod destination (&plusmn;2 octaves).`,
+  needs: "Heard through the howl: needs Howl or Breath above 0.",
+  shine: { p: [["LEAD Ghost Whistle", "2400 Hz"], ["LEAD Night Whistle", "2200 Hz"], ["KEYS Ice Pluck", "1500 Hz"], ["LEAD Moonrise", "1400 Hz"], ["BASS Throat", "380 Hz"]] } },
+lament: { name: "Lament", range: "0 to 2 semitones", def: "0.15", where: "HOWL", tech: "id lament · MPC Q-Link 13",
+  std: `A vibrato that grows the longer you hold a note, like a voice that starts steady and begins to waver.`,
+  adv: `Sine vibrato whose depth fades in over 1.5 &times; Howl Time + 300 ms. Depth = Lament + 0.35 &times; Moon + channel aftertouch (up to 1 st) + 0.8 &times; pressure + mod, in semitones peak.`,
+  shine: { p: [["ATMOS Grief", "1.0 st"], ["ATMOS Separation", "0.8 st"], ["ATMOS Howling Valley", "0.6 st"], ["LEAD Lone Howl", "0.5 st"], ["PAD The Pack", "0.45 st"]] } },
+lamrate: { name: "Lament Rate", range: "0.5 to 10 Hz", def: "4.5 Hz", where: "HOWL", tech: "id lamrate",
+  std: `Vibrato speed. Slow sounds mournful, fast sounds nervous.`,
+  adv: `Each note's rate is varied by up to &plusmn;30% by [[voiceprint]], and each note starts at a random phase, so chords never wobble in lockstep.`,
+  needs: "Needs Lament above 0 (or Moon, or aftertouch).",
+  shine: { p: [["LEAD Night Whistle", "6 Hz"], ["LEAD Lone Howl", "5 Hz"], ["ATMOS Separation", "3 Hz"], ["ATMOS Grief", "2.5 Hz"]] } },
+grief: { name: "Grief", range: "0 to 12 semitones", def: "0", where: "HOWL", tech: "id grief",
+  std: `The pitch droops when you let go of a held note, like a howl fading out. Quick notes are left alone.`,
+  adv: `On release, pitch falls by Grief semitones with a time constant of Release/2. Only notes held longer than 150 ms droop (fully from 500 ms). When Grief is on, the release also opens the howl a little (+0.3).`,
+  needs: "Needs a Release long enough to hear the droop.",
+  shine: { p: [["ATMOS Grief", "12 st"], ["FX Falling Star", "12 st"], ["ATMOS Separation", "9 st"], ["ATMOS Howling Valley", "5 st"], ["LEAD Lone Howl", "3 st"]] } },
+voiceprint: { name: "Voiceprint", range: "0 to 100%", def: "30%", where: "HOWL", tech: "id voiceprint",
+  std: `Gives every note its own throat and character, so a chord sounds like several different wolves instead of one copied.`,
+  adv: `Per note, random values are drawn at note-on: pitch &plusmn;0.06 semitone, formant &plusmn;35% and vibrato rate &plusmn;30%, each scaled by Voiceprint.`,
+  shine: { p: [["ATMOS Howling Valley", "90%"], ["ATMOS Torn Sky", "90%"], ["PAD The Pack", "85%"], ["PAD Moon Choir", "70%"], ["PAD Vowel Choir", "70%"]] } },
+cutoff: { name: "Cutoff", range: "40 Hz to 18 kHz", def: "3 kHz", where: "HOME, HOWL", tech: "id cutoff · CC74 offset · MPC Q-Link 3",
+  std: `Brightness. Turn it down for a dark, muffled sound and up for a bright, open one. One of the four macros.`,
+  adv: `12 dB/octave state-variable low-pass (Cytomic/Simper topology) per voice, stereo. The final cutoff is Cutoff &times; 2^(offset), offset in octaves = [[envamt|Env Amount]] &times; envelope &times; 6 + half-octave per octave of key tracking from C4 + CC74 (&plusmn;3) &minus; 1.5 &times; Moon + LFO>Filter (&plusmn;3) + [[velbright|Vel>Bright]] + mod (&plusmn;4) + MPE slide (&plusmn;2), clamped to &plusmn;8 octaves. The elders bypass it.`,
+  shine: { u: "Universal." } },
+reso: { name: "Resonance", range: "0 to 100%", def: "15%", where: "HOWL", tech: "id reso · CC71 offset · MPC Q-Link 4",
+  std: `A peak at the cutoff that makes the filter whistle and squelch. Great with a moving filter.`,
+  adv: `Damping k = 2 &minus; 1.98 &times; resonance. CC71 adds &plusmn;50% and the mod matrix &plusmn;50%; the total is capped at 97%, so it never self-oscillates.`,
+  shine: { u: "Universal.", p: [["BASS Acid Paw", "70%"], ["ATMOS Blizzard", "60%"], ["FX Signal Fire", "60%"], ["BASS Growl", "55%"], ["KEYS Ice Pluck", "50%"]] } },
+envamt: { name: "Env Amount", range: "&minus;100 to +100%", def: "30%", where: "HOWL", tech: "id envamt",
+  std: `How far the filter opens at the start of each note and then closes. High values give plucks and snappy basses. Below 0 the filter closes instead.`,
+  adv: `At &plusmn;100% the filter envelope moves the cutoff &plusmn;6 octaves. The filter envelope has a 1 ms attack, decays to 0 over [[fdec|Filt Decay]] and uses [[rel|Release]].`,
+  shine: { p: [["KEYS Ice Pluck", "80%"], ["LEAD Snap Jaw", "75%"], ["BASS Elk Stomp", "70%"], ["BASS Acid Paw", "70%"], ["KEYS The Hunt", "70%"]] } },
+fdec: { name: "Filt Decay", range: "5 ms to 5 s", def: "500 ms", where: "HOWL", tech: "id fdec",
+  std: `How quickly the filter closes after it opens. Short is a pluck, long is a slow fade to dark.`,
+  adv: `Decay of the filter envelope, which runs at control rate. Also used by the Filter Env mod source.`,
+  needs: "Needs Env Amount away from 0 (or Filter Env used in the mod matrix).",
+  shine: { p: [["PAD Beau Geste", "2 s"], ["KEYS Firelight", "900 ms"], ["KEYS Ice Pluck", "120 ms"], ["KEYS Paw Steps", "100 ms"]] } },
+atk: { name: "Attack", range: "1 ms to 5 s", def: "15 ms", where: "HOWL", tech: "id atk · MPC Q-Link 9",
+  std: `How long a note takes to fade in. Short for keys and basses, long for swelling pads.`,
+  adv: `Logarithmic amp ADSR attack. The elders have their own fixed 40 ms attack after [[takedown|Takedown]].`,
+  shine: { u: "Universal.", p: [["FX Pack Riser", "4 s"], ["ATMOS Old Bones", "3 s"], ["PAD Long Winter", "2 s"]] } },
+dec: { name: "Decay", range: "1 ms to 5 s", def: "400 ms", where: "HOWL", tech: "id dec",
+  std: `How long the note takes to fall from its peak to the Sustain level.`,
+  adv: `Amp ADSR decay. Does nothing when Sustain is 100%.`,
+  needs: "Needs Sustain below 100%.",
+  shine: { p: [["KEYS Ice Bells", "2.5 s"], ["KEYS Lodge Piano", "1.8 s"], ["KEYS Firelight", "1.5 s"], ["KEYS Moon Harp", "1.2 s"]] } },
+sus: { name: "Sustain", range: "0 to 100%", def: "75%", where: "HOWL", tech: "id sus",
+  std: `The level a held note settles at. 0 makes plucks that die away even while held; 100% holds full level.`,
+  adv: `Amp ADSR sustain level.`,
+  shine: { u: "Universal.", p: [["KEYS Pup Play", "0%"], ["KEYS Ice Pluck", "0%"], ["KEYS Cave Organ", "100%"]] } },
+rel: { name: "Release", range: "1 ms to 8 s", def: "600 ms", where: "HOWL", tech: "id rel · MPC Q-Link 10",
+  std: `How long a note rings after you let go.`,
+  adv: `Shared by the amp, filter, pup and elder envelopes, and sets the speed of [[grief|Grief]].`,
+  shine: { u: "Universal.", p: [["ATMOS Grief", "6 s"], ["ATMOS Far Ridge", "6 s"], ["PAD Long Winter", "5 s"]] } },
+
+// ---------------------------------------------------------------- SPACE
+valley: { name: "Valley", range: "0 to 100%", def: "22%", where: "HOME, SPACE", tech: "id valley · CC91 · MPC Q-Link 11",
+  std: `Reverb amount: how much of the valley you hear around the pack.`,
+  adv: `An 8-line feedback delay network with Hadamard mixing and 4 allpass diffusers on the input. Dry is reduced to (1 &minus; 0.4 &times; Valley) as the wet rises. [[moon]] adds up to 55%.`,
+  shine: { u: "Universal.", p: [["ATMOS Distant Pack", "85%"], ["ATMOS Howling Valley", "70%"], ["ATMOS Frozen Wind", "70%"]] } },
+valleysize: { name: "Valley Size", range: "0.3 to 12 s", def: "3.5 s", where: "SPACE", tech: "id valleysize",
+  std: `How long the reverb rings. Bigger valleys also sound darker, like a wide, snowy space.`,
+  adv: `The time for the tail to fall 60 dB. Moon stretches it up to 2.5&times; (max 16 s). The in-loop damping rises with size (0.25 + 0.05 &times; T60), so long tails lose their highs.`,
+  needs: "Needs Valley (or Moon) above 0.",
+  shine: { p: [["ATMOS Howling Valley", "12 s"], ["ATMOS Distant Pack", "12 s"], ["ATMOS Grief", "11 s"], ["PAD Long Winter", "11 s"], ["PAD Snowfield", "10 s"]] } },
+chorus: { name: "Chorus", range: "0 to 100%", def: "15%", where: "SPACE", tech: "id chorus · CC93",
+  std: `A gentle doubling and widening effect that adds movement.`,
+  adv: `Two delay taps at 12 ms &plusmn;4 ms, swept at 0.35 Hz in opposite phase on left and right. Moon adds up to 30%.`,
+  shine: { u: "Universal.", p: [["ATMOS Blizzard", "70%"], ["ATMOS Aurora Veil", "60%"], ["KEYS Cave Organ", "55%"], ["KEYS Firelight", "50%"], ["PAD Winter Coat", "45%"]] } },
+echo: { name: "Echo", range: "0 to 100%", def: "0%", where: "SPACE", tech: "id echo · CC94 · MPC Q-Link 12",
+  std: `Amount of the tempo-synced ping-pong echo, which bounces between left and right.`,
+  adv: `Ping-pong delay up to 4 s. The input feeds the left line in mono and each repeat crosses sides through a one-pole low-pass, so repeats darken as they fade. Moon adds up to 25%.`,
+  shine: { p: [["FX Single Bark", "50%"], ["FX Pack Signal", "45%"], ["KEYS Trail Echo", "45%"], ["KEYS Pup Play", "30%"], ["ATMOS Separation", "30%"]] } },
+echotime: { name: "Echo Time", range: "Note lengths, synced", def: "1/8 dotted", where: "SPACE", tech: "id echotime",
+  std: `The delay time as a note length, locked to your song's tempo.`,
+  adv: `Converted at the host tempo (120 BPM if none). A change glides over 80 ms, giving a short tape-like pitch bend instead of a click.`,
+  needs: "Needs Echo (or Moon) above 0.",
+  shine: { p: [["BASS Pack Pulse", "1/16"], ["LEAD Ridge Call", "1/8"], ["KEYS Chaser", "1/8"], ["PAD The Pack", "1/2"], ["ATMOS Howling Valley", "1/2"]] } },
+echofb: { name: "Echo Fbk", range: "0 to 95%", def: "35%", where: "SPACE", tech: "id echofb",
+  std: `How many repeats the echo makes.`,
+  adv: `Feedback gain. Moon adds up to 25%, capped at 92% so it never runs away.`,
+  needs: "Needs Echo (or Moon) above 0.",
+  shine: { p: [["FX Pack Signal", "70%"], ["ATMOS Separation", "60%"], ["FX Single Bark", "60%"], ["ATMOS Howling Valley", "55%"]] } },
+territory: { name: "Territory", range: "0 to 100%", def: "70%", where: "FAMILY, SPACE", tech: "id territory",
+  std: `Stereo width of the pack. 0 is mono, which keeps basses tight. 100% spreads the wolves across the whole field.`,
+  adv: `Equal-power pan positions scaled by Territory: parents &plusmn;0.25, pups &plusmn;0.6, howlers &plusmn;0.95 and &plusmn;0.5. The elders are always centred.`,
+  shine: { u: "Universal.", p: [["PAD The Pack", "100%"], ["PAD Beau Geste", "100%"], ["ATMOS Distant Pack", "100%"], ["BASS Elk Stomp", "0%"]] } },
+
+// ---------------------------------------------------------------- MOTION
+lfoshape: { name: "LFO Shape", range: "Sine, Triangle, Saw, Square, S&amp;H", def: "Sine", where: "MOTION", tech: "id lfoshape",
+  std: `The shape of the main LFO's wobble. S&amp;H jumps to a random value at each step, like chattering voices.`,
+  adv: `A single global LFO, output &minus;1 to +1.`,
+  needs: "Needs LFO>Pitch, LFO>Filter or LFO>Howl turned up, or LFO 1 used in the mod matrix.",
+  shine: { p: [["PAD Frost Glass", "Triangle"], ["FX Pack Riser", "Saw"], ["ATMOS Whisper Trees", "S&H"], ["FX Signal Fire", "S&H"], ["PAD Heartbeat Den", "Sine"]] } },
+lfosync: { name: "LFO Sync", range: "Off / On", def: "Off", where: "MOTION", tech: "id lfosync",
+  std: `Off: the LFO runs at a free speed in Hz. On: it locks to your song's tempo and is set with LFO Div.`,
+  adv: `When synced and the host transport is playing, the LFO phase is locked to the song position, so it lines up with the bar every time you press play.`,
+  needs: "Needs the LFO to move something.",
+  shine: { p: [["PAD Heartbeat Den", "1/2"], ["LEAD Pixel Pup", "1/16"], ["BASS Throat", "1/8"], ["FX Pack Riser", "2 bars"], ["FX Signal Fire", "1/16"]] } },
+lforate: { name: "LFO Rate", range: "0.05 to 20 Hz", def: "2 Hz", where: "MOTION", tech: "id lforate",
+  std: `LFO speed when it is not synced.`,
+  adv: `Logarithmic.`,
+  needs: "Needs LFO Sync off and the LFO moving something.",
+  shine: { p: [["ATMOS Whisper Trees", "3 Hz"], ["PAD Frost Glass", "0.12 Hz"], ["ATMOS Storm Pack", "0.09 Hz"], ["ATMOS Old Bones", "0.05 Hz"]] } },
+lfodiv: { name: "LFO Div", range: "1/64 to 2 bars", def: "1/4", where: "MOTION", tech: "id lfodiv",
+  std: `LFO speed as a note length when LFO Sync is on.`,
+  adv: `One full cycle per division at the host tempo.`,
+  needs: "Needs LFO Sync on and the LFO moving something.",
+  shine: { p: [["PAD Heartbeat Den", "1/2"], ["LEAD Pixel Pup", "1/16"], ["BASS Throat", "1/8"], ["FX Pack Riser", "2 bars"]] } },
+lfopitch: { name: "LFO>Pitch", range: "0 to 12 semitones", def: "0", where: "MOTION", tech: "id lfopitch",
+  std: `Vibrato or siren from the LFO. Small amounts give vibrato, large ones a sweeping siren.`,
+  adv: `Peak depth in semitones, applied to all oscillators of all voices together.`,
+  shine: { p: [["FX Signal Fire", "0.5 st"], ["LEAD Pixel Pup", "0.15 st"]] } },
+lfofilt: { name: "LFO>Filter", range: "&minus;100 to +100%", def: "0%", where: "MOTION", tech: "id lfofilt",
+  std: `Sweeps the filter with the LFO, for wah and breathing effects. Negative values sweep the other way.`,
+  adv: `&plusmn;100% = &plusmn;3 octaves of cutoff.`,
+  shine: { p: [["FX Pack Riser", "80%"], ["FX Signal Fire", "70%"], ["ATMOS Old Bones", "40%"], ["PAD Frost Glass", "35%"], ["PAD Heartbeat Den", "25%"]] } },
+lfohowl: { name: "LFO>Howl", range: "0 to 100%", def: "0%", where: "MOTION", tech: "id lfohowl",
+  std: `Makes the howl and the mouth move with the LFO, for a "wow-wow" yowl.`,
+  adv: `Adds LFO &times; amount to the howl mix (bipolar around Howl, so it swings even when Howl is high) and moves the formant up to &plusmn;9.6 semitones.`,
+  shine: { p: [["PAD Heartbeat Den", "60%"], ["ATMOS Frozen Wind", "60%"], ["ATMOS Storm Pack", "45%"], ["ATMOS Whisper Trees", "40%"], ["BASS Throat", "35%"]] } },
+breath: { name: "Breath", range: "0 to 100%", def: "10%", where: "MOTION", tech: "id breath · mod destination",
+  std: `Air and breath noise through the howl, like wind through an open mouth.`,
+  adv: `White noise sent through the formant band-pass, louder as the mouth opens (25% to 100% with the howl envelope) and with pressure. Because it uses the howl filter, [[muzzle]] sets its colour.`,
+  shine: { p: [["ATMOS Frozen Wind", "100%"], ["ATMOS Whisper Trees", "45%"], ["LEAD Ghost Whistle", "40%"], ["ATMOS Storm Pack", "35%"], ["PAD Vowel Choir", "25%"]] } },
+velbright: { name: "Vel>Bright", range: "0 to 100%", def: "30%", where: "MOTION", tech: "id velbright",
+  std: `Harder playing sounds brighter, softer playing darker.`,
+  adv: `Cutoff offset = amount &times; (velocity &minus; 0.7) &times; 3 octaves, so velocity about 89 is neutral, a hard hit opens up to +0.9 octave and a soft one closes up to &minus;2.1 octaves at 100%.`,
+  shine: { u: "Universal.", p: [["BASS Acid Paw", "70%"], ["LEAD Snap Jaw", "60%"], ["KEYS Lodge Piano", "50%"]] } },
+tune: { name: "Tune", range: "&plusmn;100 cents", def: "0", where: "MOTION", tech: "id tune",
+  std: `Fine tuning, to match other instruments.`,
+  adv: `Shifts every oscillator of every voice.`,
+  shine: { u: "Universal." } },
+octave: { name: "Octave", range: "&minus;2 to +2", def: "0", where: "MOTION", tech: "id octave",
+  std: `Shifts the whole synth up or down by octaves.`,
+  adv: `Added to the pitch before key tracking of the filter is applied, so the tone follows the shifted pitch.`,
+  shine: { u: "Universal." } },
+howlsync: { name: "Howl Sync", range: "Off, 1/32, 1/16, 1/8, 1/4", def: "Off", where: "MOTION", tech: "id howlsync",
+  std: `Locks the scoop's rise to a note length, so the yelp lands in time with the beat.`,
+  adv: `Replaces the scoop time (0.8 &times; Howl Time) with the chosen division at the host tempo. The rise is still capped at 35% of the time between notes.`,
+  needs: "Needs Scoop above 0.",
+  shine: { u: "No factory preset uses it yet. Try it on sounds with a big scoop:", p: [["PAD The Pack", "Scoop 5"], ["LEAD Lone Howl", "Scoop 5"], ["FX Pack Signal", "Scoop 12"]] } },
+
+// ---------------------------------------------------------------- MOD
+lfo2shape: { name: "LFO 2 Shape", range: "Sine, Triangle, Saw, Square, S&amp;H", def: "Triangle", where: "MOD", tech: "id lfo2shape",
+  std: `The shape of the second LFO.`,
+  adv: `LFO 2 is global like LFO 1 and is only heard through the mod matrix.`,
+  needs: "Needs LFO 2 chosen as a Mod Src or Via.",
+  shine: { p: [["PAD Breathing Pack", "Sine"]] } },
+lfo2rate: { name: "LFO 2 Rate", range: "0.02 to 20 Hz", def: "0.3 Hz", where: "MOD", tech: "id lfo2rate",
+  std: `Speed of the second LFO. Its slow default suits long, breathing changes.`,
+  adv: `Free-running only (no tempo sync). Logarithmic. At 0.02 Hz one cycle takes 50 s.`,
+  needs: "Needs LFO 2 chosen as a Mod Src or Via.",
+  shine: { p: [["PAD Breathing Pack", "0.12 Hz"]] } },
+msrc: { name: "Mod 1&ndash;3 Src", range: "Off, LFO 1, LFO 2, Velocity, Mod Wheel, Pressure, Slide, Filter Env, Random, Key", def: "Off", where: "MOD", tech: "ids m1src, m2src, m3src", table: "src",
+  std: `What moves the slot. Off turns the slot off.`,
+  adv: `Values per source are listed in the table. Velocity, Random and Key are fixed for the life of a note; the others move while it plays.`,
+  shine: { p: [["LEAD MPE Wolf", "Pressure, Slide"], ["PAD Breathing Pack", "LFO 2"], ["KEYS Many Voices", "Velocity, Random"]] } },
+mvia: { name: "Mod 1&ndash;3 Via", range: "Same list as Src", def: "Off", where: "MOD", tech: "ids m1via, m2via, m3via", table: "src",
+  std: `Scales the source by a second one. For example, LFO 1 via Mod Wheel means the LFO only works as far as you push the wheel. Off means no scaling.`,
+  adv: `The slot's output is Src &times; Via &times; Amount. A bipolar Via (LFO, Random, Key) can flip the source's direction.`,
+  needs: "Needs a Src picked and an Amount away from 0.",
+  shine: { p: [["PAD Breathing Pack", "LFO 2 via Mod Wheel"]] } },
+mdst: { name: "Mod 1&ndash;3 Dest", range: "Pitch, Cutoff, Resonance, Howl, Muzzle, Discord, Volume, Breath, Lament", def: "Cutoff", where: "MOD", tech: "ids m1dst, m2dst, m3dst", table: "dst",
+  std: `What the slot moves.`,
+  adv: `The table shows what 100% Amount means for each destination. Discord as a destination lets a single note tear on its own, for example from pressure.`,
+  needs: "Needs a Src picked and an Amount away from 0.",
+  shine: { p: [["LEAD MPE Wolf", "Howl, Muzzle"], ["PAD Breathing Pack", "Discord, Cutoff"], ["KEYS Many Voices", "Howl, Muzzle"]] } },
+mamt: { name: "Mod 1&ndash;3 Amt", range: "&minus;100 to +100%", def: "0%", where: "MOD", tech: "ids m1amt, m2amt, m3amt",
+  std: `How much, and which way. Negative values move the destination the other way.`,
+  adv: `Scales the slot linearly. Slots with the same destination add.`,
+  needs: "Needs a Src picked.",
+  shine: { p: [["PAD Breathing Pack", "90%"], ["LEAD MPE Wolf", "70%"], ["KEYS Many Voices", "60%"]] } },
+mpe: { name: "MPE", range: "Off / On", def: "Off", where: "MOD", tech: "id mpe",
+  std: `Turn this on for MPE controllers, where every finger has its own bend, pressure and slide. Press harder for more howl, slide up for a brighter sound.`,
+  adv: `Channel 1 is the master channel; notes on channels 2 to 16 are member notes. On a member channel, pitch bend (range [[mpebend|MPE Bend]]), channel pressure and CC74 belong to that note only. Pressure adds 0.6 to the howl, opens the mouth 5 semitones and deepens Lament; slide moves the cutoff &plusmn;2 octaves and feeds the Slide source.`,
+  shine: { p: [["LEAD MPE Wolf", "On"]] } },
+mpebend: { name: "MPE Bend", range: "1 to 96 semitones", def: "48", where: "MOD", tech: "id mpebend",
+  std: `Pitch-bend range of each MPE note. 48 is the MPE standard; match it to your controller.`,
+  adv: `Applies only to member-channel notes. Channel pitch bend on the master channel still follows [[bend|Bend Range]].`,
+  needs: "Needs MPE on.",
+  shine: { p: [["LEAD MPE Wolf", "48"]] } },
+};
+
+// One-line descriptions for presets whose source has none
+const PRESET_NOTES = {
+"PAD The Pack": "The whole pack: the plugin's signature sound, and the one that loads first.",
+"PAD Beau Geste": "Four howlers spread wide so a few wolves sound like many.",
+"PAD Empty Nest": "Bright pups that slowly leave while you hold the chord.",
+"PAD Northern Lights": "Triangle shimmer with playful pups, chorus and a long tail.",
+"PAD Snowfield": "Soft sine pad in a huge, quiet reverb.",
+"PAD Moon Choir": "A choir of open mouths, every note its own voice.",
+"PAD Long Winter": "Dark, detuned square pad with a very slow swell.",
+"PAD Den Warmth": "Small, warm triangle pad with chorus.",
+"LEAD Moonrise": "Bright vocal lead with a quick howl and echo.",
+"LEAD Lone Howl": "One wolf, legato, with a big scoop and a slow, crying vibrato.",
+"LEAD Ridge Call": "Legato lead with a short yelp and a resonant edge.",
+"LEAD Scout": "Snappy mono square lead.",
+"LEAD Night Whistle": "Sine whistle made from the pups, with glide.",
+"LEAD Hunting Horn": "Brassy square lead with a filter swell.",
+"LEAD Alpha Myth": "Wide, detuned mono lead for big moments.",
+"BASS Takedown": "Square bass with elders that land just after the note.",
+"BASS Elk Stomp": "Pure elder sub stomp, mono.",
+"BASS Bison Run": "Legato bass with a resonant growl.",
+"BASS Den Floor": "Steady triangle-and-sub floor.",
+"BASS Growl": "Saw bass with the howl turned into a growl.",
+"BASS Sub Elders": "Almost all sub, for weight under anything.",
+"BASS Pack Pulse": "Short, gated bass with a 1/16 echo.",
+"KEYS The Hunt": "Velocity-hungry keys with chasing pups.",
+"KEYS Pup Play": "Bouncy pup pluck with echo.",
+"KEYS Ice Pluck": "Glassy resonant pluck.",
+"KEYS Paw Steps": "Short, soft, very velocity-sensitive pluck.",
+"KEYS Firelight": "Warm keys with chorus and a slow filter fade.",
+"KEYS Chaser": "Saw pluck with pups and elders chasing each note.",
+"ATMOS Howling Valley": "The full howl: huge reverb, long echo, big scoop and grief.",
+"ATMOS Separation": "One wolf calling across the distance.",
+"ATMOS Distant Pack": "The pack heard from far away.",
+"ATMOS Blizzard": "Wild, detuned square storm with restless pups.",
+"ATMOS Grief": "A long, drooping howl that cries on release.",
+"FX Pack Signal": "Huge scoop and fast echo: a call through the pack.",
+"INIT Wolf": "A plain starting point: no howl, pups, elders, pack or effects.",
+"PAD The Fracture": "Hold a chord and the pack tears apart over 4 s; the next chord lands clean.",
+"PAD The Reunion": "Every note arrives torn and the pack finds itself.",
+"LEAD Rival": "A rival howls against the pack: held notes sour, the next note lands clean.",
+"ATMOS Torn Sky": "A sky full of wolves who never agree: Discord held wide open."
+};
+
+const PSRC = {"PAD Winter Coat": "Warm saw pack under a slow moon, very little howl: a lush everyday pad.", "PAD Frost Glass": "Glassy triangles an octave apart, slow filter breathing from the LFO.", "PAD Vowel Choir": "A choir of open mouths: high howl, vowel sweeps with the mod wheel.", "PAD Dark Timber": "Square-wave pad with a slow pulse of the Moon macro feel: dark, wide, patient.", "PAD First Light": "The den at dawn: soft sine parents, pups playing, almost no filter movement.", "PAD Heartbeat Den": "Slow tempo-synced gate of the howl: a pad that pulses in time.", "PAD Long Night": "The pack slowly falls out of tune while you hold the chord: Discord Tear over 8 s.", "PAD Elder Bloom": "Elders only arrive late: a pad whose low end blooms after a second.", "LEAD Pathfinder": "A clean, bright mono saw lead with a small yelp: the workhorse.", "LEAD Full Moon Call": "A vocal howl lead that opens with the mod wheel: mono legato, long vowel.", "LEAD Pixel Pup": "Square lead with tempo-synced vibrato: chiptune with fur.", "LEAD Ghost Whistle": "A sine whistle that slides: soft, breathy, high.", "LEAD Alpha Roar": "Fat, detuned unison lead for big drops, with a short Discord tear on held notes.", "LEAD Snap Jaw": "A plucky lead: fast filter envelope, short sustain, for riffs.", "BASS Deep Den": "Pure sub with a soft triangle top: sits under anything.", "BASS Acid Paw": "Acid-style resonant saw bass, glide on overlapping notes.", "BASS Rival Reese": "A reese: two detuned saws drifting, for dark DnB/trance rolls.", "BASS Night Run": "16th-note pulse bass for trance: short square, tight.", "BASS Throat": "A growl you play with the mod wheel: howl formant on a bass.", "BASS Bark Pluck": "A woody pluck bass: triangle, quick decay.", "KEYS Lodge Piano": "Soft electric-piano-like keys: sine parents, tine-like pups that decay.", "KEYS Ice Bells": "Bell-like: square pups on top, long ring.", "KEYS Pack Stab": "Synth stab: short saw chord, bright, for house and trance stabs.", "KEYS Cave Organ": "Organ-ish: square parents, sub elders immediately, no envelope movement.", "KEYS Trail Echo": "Arpeggio pluck synced to tempo echo: play single notes, get a rolling pattern.", "KEYS Moon Harp": "Harp-like: triangle pluck that rings, gentle pups.", "ATMOS Frozen Wind": "A frozen wind: breath and howl, hardly any pitch, for intros.", "ATMOS Far Ridge": "Far-away pack: every note arrives torn, reverb huge, Moon high.", "ATMOS Whisper Trees": "Random-step shimmer: S&H LFO on the howl, like voices in the trees.", "ATMOS Old Bones": "Low drone with the elders breathing: hold one note for a whole intro.", "ATMOS Aurora Veil": "Aurora: slow upward glide of the pups, shimmering.", "FX Pack Riser": "A riser: Tear across 2 bars (2/1), synced.", "FX Single Bark": "One hit: a short bark with a long echo tail.", "FX Falling Star": "A falling howl: grief on release, for transitions.", "FX Signal Fire": "Sample-and-hold computer chatter, synced.", "PAD Quarrel": "Play stabs: every new chord snaps in tune, sustained ones sour quickly.", "PAD Homecoming": "Reunite synced to one bar: each chord resolves exactly by the next downbeat.", "LEAD Lone Rival": "A lead that sours on long notes: bend it back in tune by playing the next note.", "BASS Bad Blood": "A bass that is always a little torn: grit without distortion.", "ATMOS Storm Pack": "The torn sky as an evolving texture: Static discord + slow LFO on the howl.", "LEAD MPE Wolf": "For an MPE controller: press harder to howl, slide up to open the mouth, each finger bends on its own.", "PAD Breathing Pack": "The pack breathes in and out of tune on a slow second LFO, deeper with the mod wheel.", "KEYS Many Voices": "Every note its own wolf: velocity opens the howl, a random mouth shape per note.", "PAD Grinding Pack": "Hold a chord and the pack grinds against itself (Chord Pull), play the next one to snap back in tune."};
+
+const PDATA = {"presets":[["PAD The Pack",{"howl":65.0,"cutoff":2800.0,"pups":45.0,"elders":35.0,"packsize":4.0,"atk":250.0,"rel":3500.0,"valley":55.0,"echo":12.0,"lament":0.45,"scoop":5.0,"bond":10.0,"play":60.0,"pupdecay":5000.0,"takedown":450.0,"disharm":32.0,"howltime":1400.0,"muzzle":700.0,"grief":3.0,"voiceprint":85.0,"envamt":10.0,"dec":1500.0,"sus":90.0,"valleysize":9.0,"echotime":13.0,"echofb":40.0,"chorus":20.0,"territory":100.0,"breath":20.0}],["PAD Beau Geste",{"howl":35.0,"cutoff":1800.0,"pups":25.0,"packsize":4.0,"atk":700.0,"rel":2500.0,"valley":40.0,"lament":0.2,"scoop":2.0,"bond":12.0,"play":45.0,"disharm":28.0,"grief":1.5,"envamt":15.0,"fdec":2000.0,"dec":1500.0,"sus":85.0,"valleysize":6.0,"chorus":30.0,"territory":100.0}],["PAD Empty Nest",{"howl":40.0,"cutoff":2200.0,"pups":70.0,"atk":400.0,"rel":3000.0,"valley":45.0,"lament":0.25,"scoop":2.0,"play":40.0,"pupdecay":5000.0,"disperse":8.0,"grief":2.0,"sus":90.0,"valleysize":7.0}],["PAD Northern Lights",{"howl":30.0,"cutoff":2600.0,"pups":45.0,"elders":25.0,"packsize":3.0,"atk":1200.0,"rel":4000.0,"valley":55.0,"echo":15.0,"lament":0.2,"scoop":1.5,"pwave":1.0,"play":55.0,"pupdecay":5000.0,"disharm":18.0,"envamt":0.0,"dec":2000.0,"sus":90.0,"valleysize":9.0,"echotime":13.0,"chorus":45.0}],["PAD Snowfield",{"cutoff":1400.0,"pups":50.0,"elders":30.0,"atk":900.0,"rel":3500.0,"valley":50.0,"lament":0.2,"bond":4.0,"pwave":0.0,"play":10.0,"pupdecay":5000.0,"muzzle":600.0,"grief":1.0,"sus":95.0,"valleysize":10.0,"chorus":20.0}],["PAD Moon Choir",{"howl":75.0,"cutoff":3200.0,"packsize":4.0,"atk":600.0,"rel":2800.0,"valley":50.0,"lament":0.3,"scoop":3.0,"disharm":22.0,"howltime":1500.0,"muzzle":650.0,"lamrate":4.0,"voiceprint":70.0,"sus":90.0,"valleysize":8.0,"chorus":25.0}],["PAD Long Winter",{"howl":30.0,"cutoff":900.0,"reso":25.0,"pups":15.0,"elders":45.0,"atk":2000.0,"rel":5000.0,"valley":45.0,"bond":18.0,"pwave":3.0,"takedown":600.0,"howltime":2500.0,"grief":2.0,"sus":100.0,"valleysize":11.0,"chorus":35.0}],["PAD Den Warmth",{"howl":20.0,"cutoff":1600.0,"pups":20.0,"elders":50.0,"packsize":1.0,"atk":300.0,"rel":1200.0,"valley":25.0,"bond":9.0,"pwave":1.0,"muzzle":500.0,"sus":85.0,"chorus":40.0}],["LEAD Moonrise",{"howl":55.0,"cutoff":4500.0,"reso":25.0,"pups":20.0,"elders":15.0,"packsize":1.0,"atk":8.0,"rel":500.0,"valley":25.0,"echo":20.0,"lament":0.35,"scoop":2.0,"disharm":9.0,"howltime":300.0,"muzzle":1400.0,"grief":1.5,"sus":85.0}],["LEAD Lone Howl",{"howl":85.0,"cutoff":2500.0,"pups":10.0,"elders":20.0,"packsize":0.0,"atk":120.0,"rel":1800.0,"valley":45.0,"lament":0.5,"scoop":5.0,"glide":180.0,"bond":4.0,"pwave":1.0,"mode":2.0,"howltime":900.0,"muzzle":700.0,"lamrate":5.0,"grief":3.0,"envamt":10.0,"sus":90.0,"valleysize":8.0}],["LEAD Ridge Call",{"howl":60.0,"cutoff":5000.0,"reso":30.0,"packsize":1.0,"atk":5.0,"rel":350.0,"echo":25.0,"lament":0.25,"scoop":3.0,"glide":90.0,"mode":2.0,"howltime":200.0,"muzzle":1100.0,"envamt":20.0,"sus":80.0,"echotime":7.0,"echofb":40.0}],["LEAD Scout",{"howl":30.0,"cutoff":2800.0,"reso":40.0,"pups":30.0,"elders":25.0,"packsize":0.0,"atk":2.0,"rel":200.0,"valley":15.0,"scoop":3.0,"glide":40.0,"pwave":3.0,"play":15.0,"mode":1.0,"howltime":80.0,"envamt":45.0,"fdec":250.0,"sus":60.0}],["LEAD Night Whistle",{"howl":30.0,"pups":60.0,"elders":0.0,"packsize":0.0,"atk":40.0,"valley":40.0,"echo":20.0,"lament":0.4,"scoop":2.0,"glide":120.0,"pwave":0.0,"play":5.0,"pupdecay":5000.0,"mode":2.0,"muzzle":2200.0,"lamrate":6.0,"sus":90.0,"echotime":10.0}],["LEAD Hunting Horn",{"howl":45.0,"cutoff":1800.0,"pups":10.0,"elders":35.0,"atk":30.0,"rel":400.0,"valley":35.0,"scoop":2.0,"pwave":3.0,"disharm":6.0,"howltime":150.0,"muzzle":800.0,"envamt":40.0,"fdec":600.0,"valleysize":5.0}],["LEAD Alpha Myth",{"howl":35.0,"cutoff":3500.0,"reso":45.0,"packsize":3.0,"atk":1.0,"rel":250.0,"echo":15.0,"scoop":2.0,"glide":25.0,"bond":25.0,"disharm":35.0,"mode":1.0,"howltime":120.0,"grief":2.0,"envamt":55.0,"fdec":300.0,"sus":70.0,"echotime":7.0,"territory":40.0}],["BASS Takedown",{"cutoff":500.0,"reso":30.0,"pups":15.0,"elders":90.0,"packsize":0.0,"atk":1.0,"rel":150.0,"valley":0.0,"scoop":0.5,"pwave":3.0,"pupdecay":60.0,"takedown":45.0,"howltime":60.0,"muzzle":400.0,"envamt":60.0,"fdec":220.0,"dec":350.0,"sus":60.0,"chorus":0.0,"territory":20.0}],["BASS Elk Stomp",{"howl":20.0,"cutoff":350.0,"reso":20.0,"pups":0.0,"elders":100.0,"packsize":0.0,"atk":1.0,"rel":90.0,"valley":0.0,"glide":15.0,"takedown":0.0,"mode":1.0,"howltime":40.0,"muzzle":350.0,"envamt":70.0,"fdec":160.0,"dec":250.0,"sus":50.0,"chorus":0.0,"territory":0.0}],["BASS Bison Run",{"howl":30.0,"cutoff":700.0,"reso":40.0,"pups":10.0,"elders":70.0,"packsize":1.0,"atk":1.0,"rel":120.0,"valley":0.0,"scoop":0.4,"glide":12.0,"disharm":15.0,"mode":2.0,"muzzle":500.0,"envamt":50.0,"fdec":300.0,"sus":70.0,"chorus":0.0,"territory":25.0}],["BASS Den Floor",{"cutoff":1200.0,"pups":0.0,"elders":80.0,"packsize":0.0,"atk":3.0,"rel":200.0,"valley":0.0,"pwave":1.0,"takedown":0.0,"muzzle":350.0,"grief":0.5,"envamt":0.0,"sus":100.0,"chorus":0.0,"territory":0.0}],["BASS Growl",{"howl":50.0,"cutoff":600.0,"reso":55.0,"pups":0.0,"elders":60.0,"packsize":1.0,"atk":1.0,"rel":150.0,"valley":0.0,"bond":15.0,"disharm":20.0,"howltime":60.0,"muzzle":450.0,"envamt":45.0,"fdec":400.0,"sus":65.0,"chorus":0.0,"territory":15.0}],["BASS Sub Elders",{"howl":20.0,"cutoff":900.0,"parents":40.0,"pups":0.0,"elders":100.0,"packsize":0.0,"atk":2.0,"rel":250.0,"valley":0.0,"pwave":1.0,"takedown":0.0,"muzzle":350.0,"grief":0.5,"sus":90.0,"chorus":0.0,"territory":0.0}],["BASS Pack Pulse",{"cutoff":600.0,"reso":35.0,"pups":25.0,"elders":60.0,"atk":1.0,"rel":100.0,"valley":0.0,"echo":18.0,"scoop":0.5,"pwave":3.0,"pupdecay":80.0,"takedown":70.0,"disharm":10.0,"howltime":50.0,"envamt":65.0,"fdec":140.0,"dec":200.0,"sus":20.0,"echotime":4.0,"echofb":25.0}],["KEYS The Hunt",{"cutoff":900.0,"reso":35.0,"pups":80.0,"elders":70.0,"packsize":1.0,"atk":1.0,"rel":250.0,"valley":18.0,"scoop":0.6,"play":60.0,"pupdecay":90.0,"takedown":160.0,"urgency":90.0,"howltime":50.0,"envamt":70.0,"fdec":180.0,"dec":300.0,"sus":30.0}],["KEYS Pup Play",{"pups":90.0,"elders":10.0,"packsize":0.0,"atk":1.0,"rel":300.0,"valley":20.0,"echo":30.0,"scoop":0.8,"pwave":1.0,"play":85.0,"pupdecay":200.0,"howltime":40.0,"envamt":40.0,"fdec":200.0,"sus":0.0,"echotime":7.0,"echofb":45.0}],["KEYS Ice Pluck",{"howl":20.0,"cutoff":1200.0,"reso":50.0,"pups":50.0,"elders":0.0,"packsize":1.0,"atk":1.0,"rel":200.0,"valley":35.0,"echo":15.0,"scoop":0.5,"pwave":3.0,"pupdecay":60.0,"disharm":8.0,"howltime":60.0,"muzzle":1500.0,"envamt":80.0,"fdec":120.0,"dec":250.0,"sus":0.0,"valleysize":4.0}],["KEYS Paw Steps",{"cutoff":2000.0,"pups":40.0,"elders":50.0,"packsize":0.0,"atk":1.0,"rel":120.0,"valley":10.0,"scoop":0.6,"pwave":1.0,"pupdecay":40.0,"takedown":30.0,"urgency":100.0,"howltime":40.0,"fdec":100.0,"dec":180.0,"sus":0.0}],["KEYS Firelight",{"howl":20.0,"cutoff":1800.0,"pups":30.0,"elders":35.0,"packsize":1.0,"atk":2.0,"valley":25.0,"lament":0.2,"bond":10.0,"pwave":1.0,"pupdecay":700.0,"muzzle":600.0,"envamt":35.0,"fdec":900.0,"dec":1500.0,"sus":30.0,"chorus":50.0}],["KEYS Chaser",{"cutoff":1500.0,"reso":30.0,"pups":70.0,"atk":1.0,"rel":250.0,"echo":22.0,"scoop":0.6,"play":40.0,"pupdecay":120.0,"takedown":220.0,"disharm":14.0,"howltime":60.0,"envamt":60.0,"fdec":220.0,"dec":350.0,"sus":25.0,"echotime":7.0}],["ATMOS Howling Valley",{"howl":90.0,"packsize":4.0,"atk":400.0,"rel":4000.0,"valley":70.0,"echo":25.0,"lament":0.6,"scoop":7.0,"disharm":40.0,"howltime":2500.0,"muzzle":750.0,"grief":5.0,"voiceprint":90.0,"sus":90.0,"valleysize":12.0,"echotime":13.0,"echofb":55.0}],["ATMOS Separation",{"howl":80.0,"cutoff":2200.0,"packsize":0.0,"atk":200.0,"rel":4500.0,"valley":60.0,"echo":30.0,"lament":0.8,"scoop":4.0,"howltime":1200.0,"lamrate":3.0,"grief":9.0,"sus":85.0,"valleysize":10.0,"echotime":12.0,"echofb":60.0}],["ATMOS Distant Pack",{"howl":70.0,"cutoff":900.0,"packsize":4.0,"atk":1500.0,"rel":5000.0,"valley":85.0,"scoop":3.0,"disharm":30.0,"howltime":1800.0,"grief":2.0,"sus":80.0,"valleysize":12.0,"chorus":40.0,"territory":100.0}],["ATMOS Blizzard",{"howl":40.0,"cutoff":5000.0,"reso":60.0,"pups":60.0,"packsize":4.0,"atk":800.0,"rel":3000.0,"valley":65.0,"lament":0.3,"bond":50.0,"pwave":3.0,"play":100.0,"pupdecay":5000.0,"disharm":50.0,"grief":2.0,"sus":70.0,"valleysize":9.0,"chorus":70.0}],["ATMOS Grief",{"howl":60.0,"cutoff":1600.0,"packsize":1.0,"atk":600.0,"rel":6000.0,"valley":60.0,"lament":1.0,"pwave":1.0,"lamrate":2.5,"grief":12.0,"sus":80.0,"valleysize":11.0}],["FX Pack Signal",{"howl":30.0,"cutoff":4000.0,"reso":50.0,"pups":80.0,"packsize":3.0,"atk":1.0,"rel":500.0,"valley":35.0,"echo":45.0,"scoop":12.0,"pwave":3.0,"play":100.0,"pupdecay":30.0,"disharm":45.0,"howltime":80.0,"dec":150.0,"sus":0.0,"echotime":5.0,"echofb":70.0}],["INIT Wolf",{"howl":0.0,"cutoff":18000.0,"reso":0.0,"pups":0.0,"elders":0.0,"packsize":0.0,"atk":1.0,"rel":100.0,"valley":0.0,"lament":0.0,"play":0.0,"voiceprint":0.0,"envamt":0.0,"dec":300.0,"sus":100.0,"chorus":0.0,"territory":50.0}],["PAD The Fracture",{"howl":45.0,"cutoff":2600.0,"pups":30.0,"elders":30.0,"atk":250.0,"rel":1800.0,"valley":40.0,"bond":6.0,"play":40.0,"pupdecay":5000.0,"disharm":10.0,"howltime":900.0,"muzzle":700.0,"voiceprint":60.0,"sus":90.0,"valleysize":5.0,"chorus":20.0,"territory":100.0,"discord":100.0,"dmotion":1.0,"dtime":4000.0}],["PAD The Reunion",{"howl":35.0,"cutoff":2000.0,"pups":40.0,"elders":35.0,"packsize":3.0,"atk":400.0,"rel":3000.0,"valley":45.0,"bond":5.0,"play":25.0,"pupdecay":5000.0,"disharm":8.0,"howltime":1500.0,"voiceprint":50.0,"sus":95.0,"valleysize":6.0,"chorus":25.0,"territory":100.0,"discord":90.0,"dmotion":2.0,"dtime":3000.0}],["LEAD Rival",{"howl":60.0,"cutoff":3200.0,"pups":15.0,"elders":20.0,"packsize":1.0,"atk":5.0,"rel":400.0,"valley":25.0,"echo":15.0,"lament":0.25,"scoop":0.5,"glide":30.0,"bond":4.0,"disharm":6.0,"mode":2.0,"howltime":200.0,"sus":85.0,"discord":70.0,"dmotion":1.0,"dtime":1200.0}],["ATMOS Torn Sky",{"howl":70.0,"cutoff":1500.0,"packsize":4.0,"atk":1500.0,"rel":5000.0,"lament":0.4,"moon":50.0,"bond":15.0,"play":70.0,"pupdecay":5000.0,"disharm":20.0,"howltime":2500.0,"muzzle":650.0,"voiceprint":90.0,"sus":90.0,"territory":100.0,"discord":80.0}],["PAD Winter Coat",{"howl":15.0,"cutoff":1600.0,"reso":10.0,"pups":20.0,"elders":30.0,"packsize":3.0,"atk":900.0,"rel":2500.0,"valley":40.0,"bond":9.0,"disharm":14.0,"envamt":10.0,"dec":2000.0,"sus":90.0,"valleysize":5.0,"chorus":45.0,"territory":90.0}],["PAD Frost Glass",{"howl":10.0,"cutoff":2400.0,"pups":60.0,"elders":10.0,"atk":1200.0,"rel":3000.0,"valley":50.0,"bond":4.0,"pwave":1.0,"play":10.0,"pupdecay":5000.0,"disharm":6.0,"sus":95.0,"valleysize":7.0,"lfoshape":1.0,"lforate":0.12,"lfofilt":35.0}],["PAD Vowel Choir",{"howl":85.0,"cutoff":2200.0,"pups":15.0,"packsize":4.0,"atk":700.0,"rel":2500.0,"valley":45.0,"lament":0.25,"disharm":18.0,"howltime":1800.0,"muzzle":600.0,"lamrate":4.0,"voiceprint":70.0,"sus":90.0,"breath":25.0}],["PAD Dark Timber",{"howl":20.0,"cutoff":800.0,"reso":25.0,"pups":10.0,"elders":55.0,"atk":1500.0,"rel":3500.0,"moon":45.0,"bond":12.0,"pwave":3.0,"takedown":400.0,"disharm":10.0,"sus":85.0,"territory":100.0}],["PAD First Light",{"howl":20.0,"cutoff":4000.0,"pups":55.0,"elders":25.0,"packsize":1.0,"atk":600.0,"rel":2000.0,"valley":35.0,"bond":5.0,"pwave":0.0,"play":45.0,"pupdecay":5000.0,"sus":95.0,"chorus":30.0}],["PAD Heartbeat Den",{"howl":40.0,"cutoff":1800.0,"pups":25.0,"atk":300.0,"rel":1500.0,"valley":30.0,"disharm":10.0,"sus":90.0,"lfosync":1.0,"lfodiv":13.0,"lfofilt":25.0,"lfohowl":60.0}],["PAD Long Night",{"howl":35.0,"cutoff":1500.0,"pups":25.0,"atk":1000.0,"rel":3000.0,"valley":50.0,"bond":5.0,"disharm":8.0,"sus":95.0,"valleysize":8.0,"discord":85.0,"dmotion":1.0,"dtime":8000.0}],["PAD Elder Bloom",{"cutoff":2000.0,"pups":20.0,"elders":85.0,"atk":400.0,"rel":2500.0,"valley":35.0,"pwave":1.0,"takedown":1200.0,"sus":90.0}],["LEAD Pathfinder",{"howl":30.0,"cutoff":4500.0,"reso":20.0,"pups":15.0,"elders":20.0,"packsize":1.0,"atk":3.0,"rel":250.0,"echo":18.0,"lament":0.2,"scoop":0.8,"glide":25.0,"bond":8.0,"disharm":6.0,"mode":1.0,"howltime":120.0,"envamt":25.0,"fdec":400.0,"sus":85.0}],["LEAD Full Moon Call",{"howl":70.0,"cutoff":3500.0,"pups":5.0,"elders":15.0,"packsize":0.0,"atk":20.0,"valley":30.0,"echo":15.0,"lament":0.35,"scoop":2.0,"glide":60.0,"mode":2.0,"howltime":500.0,"muzzle":800.0,"lamrate":5.0,"sus":90.0}],["LEAD Pixel Pup",{"howl":10.0,"cutoff":9000.0,"pups":30.0,"elders":0.0,"packsize":0.0,"atk":1.0,"rel":120.0,"echo":20.0,"pwave":3.0,"play":5.0,"mode":1.0,"sus":80.0,"echotime":7.0,"lfosync":1.0,"lfodiv":4.0,"lfopitch":0.15}],["LEAD Ghost Whistle",{"howl":15.0,"pups":0.0,"elders":0.0,"packsize":0.0,"atk":40.0,"rel":500.0,"valley":40.0,"echo":25.0,"lament":0.3,"glide":90.0,"pwave":0.0,"mode":2.0,"muzzle":2400.0,"lamrate":5.5,"sus":95.0,"breath":40.0}],["LEAD Alpha Roar",{"howl":35.0,"cutoff":3800.0,"reso":25.0,"pups":20.0,"elders":35.0,"packsize":3.0,"atk":2.0,"rel":300.0,"glide":20.0,"bond":18.0,"pwave":3.0,"disharm":20.0,"mode":1.0,"envamt":35.0,"fdec":350.0,"sus":90.0,"chorus":25.0,"discord":40.0,"dmotion":1.0,"dtime":2500.0}],["LEAD Snap Jaw",{"howl":20.0,"cutoff":1200.0,"reso":45.0,"pups":10.0,"elders":15.0,"packsize":1.0,"atk":1.0,"rel":200.0,"echo":20.0,"envamt":75.0,"fdec":180.0,"dec":250.0,"sus":35.0,"velbright":60.0}],["BASS Deep Den",{"howl":0.0,"cutoff":900.0,"parents":60.0,"pups":0.0,"elders":100.0,"packsize":0.0,"atk":2.0,"rel":150.0,"valley":0.0,"pwave":1.0,"takedown":0.0,"sus":100.0,"chorus":0.0}],["BASS Acid Paw",{"howl":10.0,"cutoff":400.0,"reso":70.0,"pups":0.0,"elders":30.0,"packsize":0.0,"atk":1.0,"rel":120.0,"valley":0.0,"glide":50.0,"mode":2.0,"envamt":70.0,"fdec":220.0,"dec":300.0,"sus":30.0,"chorus":0.0,"velbright":70.0}],["BASS Rival Reese",{"howl":15.0,"cutoff":900.0,"reso":20.0,"pups":0.0,"elders":60.0,"packsize":1.0,"atk":3.0,"rel":200.0,"valley":0.0,"bond":22.0,"disharm":18.0,"sus":95.0,"chorus":20.0,"territory":40.0}],["BASS Night Run",{"howl":5.0,"cutoff":700.0,"reso":30.0,"pups":10.0,"elders":70.0,"packsize":0.0,"atk":1.0,"rel":80.0,"valley":0.0,"pwave":3.0,"pupdecay":60.0,"takedown":0.0,"envamt":55.0,"fdec":120.0,"dec":160.0,"sus":10.0,"chorus":0.0}],["BASS Throat",{"howl":45.0,"cutoff":1100.0,"reso":30.0,"pups":0.0,"elders":60.0,"packsize":0.0,"atk":2.0,"rel":150.0,"valley":0.0,"howltime":80.0,"muzzle":380.0,"sus":80.0,"chorus":0.0,"lfosync":1.0,"lfodiv":7.0,"lfohowl":35.0}],["BASS Bark Pluck",{"howl":0.0,"cutoff":1400.0,"pups":25.0,"elders":70.0,"packsize":0.0,"atk":1.0,"rel":200.0,"valley":0.0,"pwave":1.0,"pupdecay":40.0,"takedown":0.0,"envamt":40.0,"fdec":150.0,"dec":350.0,"sus":0.0,"chorus":0.0}],["KEYS Lodge Piano",{"howl":5.0,"cutoff":5000.0,"pups":55.0,"elders":20.0,"packsize":0.0,"atk":1.0,"rel":500.0,"valley":25.0,"pwave":0.0,"play":0.0,"pupdecay":350.0,"dec":1800.0,"sus":30.0,"chorus":40.0,"velbright":50.0}],["KEYS Ice Bells",{"howl":0.0,"cutoff":7000.0,"pups":70.0,"elders":0.0,"packsize":1.0,"atk":1.0,"rel":1500.0,"valley":45.0,"echo":15.0,"pwave":1.0,"pupdecay":1500.0,"disharm":4.0,"dec":2500.0,"sus":0.0,"valleysize":6.0}],["KEYS Pack Stab",{"howl":15.0,"cutoff":2500.0,"reso":20.0,"pups":15.0,"elders":10.0,"packsize":3.0,"atk":1.0,"rel":180.0,"valley":30.0,"echo":15.0,"bond":10.0,"envamt":45.0,"fdec":200.0,"dec":220.0,"sus":0.0}],["KEYS Cave Organ",{"howl":10.0,"pups":40.0,"elders":50.0,"packsize":0.0,"atk":5.0,"rel":150.0,"valley":30.0,"pwave":3.0,"play":0.0,"pupdecay":5000.0,"takedown":0.0,"sus":100.0,"chorus":55.0}],["KEYS Trail Echo",{"howl":10.0,"cutoff":1800.0,"reso":35.0,"pups":30.0,"elders":10.0,"packsize":1.0,"atk":1.0,"rel":250.0,"valley":20.0,"echo":45.0,"pupdecay":120.0,"envamt":55.0,"fdec":180.0,"dec":300.0,"sus":0.0,"echofb":55.0}],["KEYS Moon Harp",{"howl":5.0,"cutoff":4500.0,"elders":0.0,"packsize":0.0,"atk":1.0,"rel":900.0,"valley":45.0,"pwave":1.0,"pupdecay":800.0,"envamt":20.0,"dec":1200.0,"sus":0.0,"valleysize":5.0}],["ATMOS Frozen Wind",{"howl":90.0,"parents":30.0,"pups":0.0,"elders":0.0,"packsize":0.0,"atk":2500.0,"rel":5000.0,"valley":70.0,"moon":40.0,"pwave":0.0,"howltime":3000.0,"sus":100.0,"valleysize":10.0,"breath":100.0,"lforate":0.07,"lfohowl":60.0}],["ATMOS Far Ridge",{"howl":60.0,"cutoff":1200.0,"pups":20.0,"packsize":4.0,"atk":2000.0,"rel":6000.0,"lament":0.4,"moon":80.0,"disharm":25.0,"howltime":2000.0,"grief":1.5,"sus":90.0,"discord":60.0,"dmotion":2.0,"dtime":6000.0}],["ATMOS Whisper Trees",{"howl":50.0,"pups":40.0,"packsize":3.0,"atk":1500.0,"rel":4000.0,"valley":60.0,"pwave":1.0,"play":80.0,"pupdecay":5000.0,"disharm":15.0,"sus":90.0,"breath":45.0,"lfoshape":4.0,"lforate":3.0,"lfofilt":15.0,"lfohowl":40.0}],["ATMOS Old Bones",{"howl":30.0,"cutoff":500.0,"reso":30.0,"pups":0.0,"elders":90.0,"packsize":1.0,"atk":3000.0,"rel":6000.0,"valley":55.0,"moon":60.0,"bond":15.0,"pwave":3.0,"takedown":800.0,"sus":100.0,"lforate":0.05,"lfofilt":40.0}],["ATMOS Aurora Veil",{"pups":80.0,"elders":20.0,"atk":3000.0,"rel":5000.0,"valley":65.0,"pwave":0.0,"play":60.0,"pupdecay":5000.0,"disperse":12.0,"disharm":10.0,"sus":95.0,"valleysize":9.0,"chorus":60.0}],["FX Pack Riser",{"howl":40.0,"cutoff":800.0,"pups":30.0,"packsize":4.0,"atk":4000.0,"rel":1500.0,"valley":40.0,"disharm":10.0,"sus":100.0,"lfoshape":2.0,"lfosync":1.0,"lfodiv":16.0,"lfofilt":80.0,"discord":100.0,"dmotion":1.0,"dsync":1.0,"ddiv":16.0}],["FX Single Bark",{"howl":70.0,"pups":0.0,"elders":30.0,"packsize":1.0,"atk":1.0,"rel":150.0,"valley":35.0,"echo":50.0,"scoop":3.0,"howltime":40.0,"muzzle":700.0,"dec":150.0,"sus":0.0,"echofb":60.0}],["FX Falling Star",{"howl":60.0,"cutoff":4000.0,"pups":40.0,"atk":10.0,"rel":3000.0,"valley":55.0,"echo":25.0,"pwave":1.0,"grief":12.0,"sus":90.0}],["FX Signal Fire",{"howl":20.0,"cutoff":2000.0,"reso":60.0,"pups":20.0,"packsize":0.0,"atk":1.0,"rel":200.0,"echo":30.0,"pwave":3.0,"sus":90.0,"echotime":7.0,"lfoshape":4.0,"lfosync":1.0,"lfodiv":4.0,"lfopitch":0.5,"lfofilt":70.0}],["PAD Quarrel",{"howl":30.0,"cutoff":2500.0,"pups":20.0,"atk":50.0,"rel":800.0,"valley":30.0,"disharm":8.0,"sus":90.0,"discord":100.0,"dmotion":1.0,"dtime":900.0}],["PAD Homecoming",{"howl":35.0,"cutoff":2200.0,"packsize":3.0,"atk":300.0,"rel":2500.0,"valley":45.0,"pwave":1.0,"disharm":6.0,"sus":95.0,"discord":100.0,"dmotion":2.0,"dsync":1.0}],["LEAD Lone Rival",{"howl":45.0,"cutoff":3200.0,"pups":10.0,"packsize":1.0,"atk":5.0,"rel":400.0,"echo":15.0,"scoop":0.6,"glide":20.0,"mode":1.0,"howltime":150.0,"sus":85.0,"discord":80.0,"dmotion":1.0}],["BASS Bad Blood",{"howl":15.0,"cutoff":800.0,"reso":25.0,"pups":0.0,"elders":70.0,"packsize":1.0,"atk":2.0,"rel":150.0,"valley":0.0,"bond":10.0,"disharm":10.0,"sus":90.0,"chorus":0.0,"discord":45.0}],["ATMOS Storm Pack",{"howl":65.0,"cutoff":1400.0,"packsize":4.0,"atk":2500.0,"rel":6000.0,"moon":55.0,"disharm":30.0,"howltime":2000.0,"sus":95.0,"breath":35.0,"lfoshape":1.0,"lforate":0.09,"lfohowl":45.0,"discord":100.0}],["LEAD MPE Wolf",{"howl":30.0,"cutoff":2600.0,"pups":10.0,"elders":20.0,"packsize":1.0,"rel":500.0,"valley":30.0,"echo":12.0,"disharm":6.0,"howltime":200.0,"muzzle":800.0,"sus":90.0,"mpe":1.0,"m1src":5.0,"m1dst":3.0,"m1amt":70.0,"m2src":6.0,"m2dst":4.0,"m2amt":40.0}],["PAD Breathing Pack",{"howl":30.0,"cutoff":1800.0,"pups":25.0,"packsize":3.0,"atk":900.0,"rel":2500.0,"valley":45.0,"disharm":8.0,"sus":95.0,"chorus":30.0,"lfo2shape":0.0,"lfo2rate":0.12,"m1src":2.0,"m1via":4.0,"m1dst":5.0,"m1amt":90.0,"m2src":2.0,"m2amt":15.0}],["KEYS Many Voices",{"howl":15.0,"cutoff":3200.0,"pups":30.0,"packsize":0.0,"atk":1.0,"rel":400.0,"valley":30.0,"pwave":1.0,"pupdecay":300.0,"howltime":120.0,"dec":700.0,"sus":20.0,"m1src":3.0,"m1dst":3.0,"m1amt":60.0,"m2src":8.0,"m2dst":4.0,"m2amt":50.0}],["PAD Grinding Pack",{"howl":35.0,"cutoff":2400.0,"pups":20.0,"packsize":3.0,"atk":300.0,"rel":1800.0,"valley":35.0,"bond":6.0,"disharm":8.0,"sus":95.0,"discord":65.0,"dmotion":1.0,"dtime":2500.0,"chordpull":100.0}]],"opts":{"pwave":["Sine","Triangle","Saw","Square"],"mode":["Poly","Mono","Legato"],"dmotion":["Static","Tear","Reunite"],"howlsync":["Off","1/32","1/16","1/8","1/4"]}};
+</script>
+<script>
+(function () {
+  const $ = (s, r = document) => r.querySelector(s);
+  const slug = s => s.toLowerCase().replace(/&amp;/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const PRESET_ID = n => "preset-" + slug(n);
+  const presetNames = new Set(PDATA.presets.map(p => p[0]));
+  const chapterById = Object.fromEntries(CHAPTERS.map(c => [c.id, c]));
+  const paramHome = {};                       // param id -> chapter
+  CHAPTERS.forEach(c => (c.params || []).forEach(p => paramHome[p] = c));
+  // sub-params of the grouped mod cards
+  const ALIAS = {}; [1, 2, 3].forEach(i => { ALIAS["m" + i + "src"] = "msrc"; ALIAS["m" + i + "via"] = "mvia"; ALIAS["m" + i + "dst"] = "mdst"; ALIAS["m" + i + "amt"] = "mamt"; });
+  const cardOf = id => ALIAS[id] || id;
+
+  function link(id, label) {
+    if (PARAMS[id]) return `<a class="t" href="#p-${id}">${label || PARAMS[id].name}</a>`;
+    if (chapterById[id]) return `<a class="t" href="#${id}">${label || chapterById[id].title}</a>`;
+    return label || id;
+  }
+  function presetLink(n, note, cls) {
+    if (!presetNames.has(n)) return n;
+    return `<a class="${cls || "t"}" href="#${PRESET_ID(n)}">${n}${note ? `<i>${note}</i>` : ""}</a>`;
+  }
+  function md(s) {
+    return (s || "").replace(/\[\[([\w-]+)(?:\|([^\]]+))?\]\]/g, (m, id, l) => link(id, l))
+                    .replace(/\{\{([^}]+)\}\}/g, (m, n) => presetLink(n));
+  }
+  // auto-link plain mentions of control names inside Advanced/Standard text? Kept explicit for precision.
+
+  // ---------- presets: what each one leans on
+  const RANGE = {
+    vol:[-40,6], howl:[0,100], cutoff:[40,18000,1], reso:[0,100], parents:[0,100], pups:[0,100], elders:[0,100], packsize:[0,4], atk:[1,5000,1], rel:[1,8000,1],
+    valley:[0,100], echo:[0,100], lament:[0,2], scoop:[0,12], glide:[0,2000], moon:[0,100], bond:[0,50], play:[0,100], pupdecay:[10,5000,1], disperse:[0,30],
+    takedown:[0,2000], disharm:[0,50], urgency:[0,100], bend:[0,24], howltime:[10,4000,1], muzzle:[200,3000,1], lamrate:[.5,10,1], grief:[0,12], voiceprint:[0,100],
+    envamt:[-100,100], fdec:[5,5000,1], dec:[1,5000,1], sus:[0,100], valleysize:[.3,12], echofb:[0,95], chorus:[0,100], territory:[0,100], breath:[0,100],
+    lforate:[.05,20,1], lfopitch:[0,12], lfofilt:[-100,100], lfohowl:[0,100], velbright:[0,100], tune:[-100,100], octave:[-2,2], discord:[0,100], dtime:[50,20000,1],
+    mpebend:[1,96], lfo2rate:[.02,20,1], m1amt:[-100,100], m2amt:[-100,100], m3amt:[-100,100], chordpull:[0,100] };
+  const DEF = { howl:25, cutoff:3000, reso:15, parents:80, pups:35, elders:40, packsize:2, atk:15, rel:600, valley:22, echo:0, lament:.15, scoop:0, glide:0, moon:0,
+    bond:7, play:30, pupdecay:400, disperse:0, takedown:120, disharm:12, urgency:60, bend:2, howltime:600, muzzle:900, lamrate:4.5, grief:0, voiceprint:30, envamt:30,
+    fdec:500, dec:400, sus:75, valleysize:3.5, echofb:35, chorus:15, territory:70, breath:10, lforate:2, lfopitch:0, lfofilt:0, lfohowl:0, velbright:30, tune:0, octave:0,
+    discord:0, dtime:2000, mpebend:48, lfo2rate:.3, chordpull:0 };
+  // controls that define a sound when they're switched on at all
+  const SWITCHES = { discord:1, chordpull:1, moon:1, scoop:1, grief:1, glide:1, disperse:1, echo:1, lfopitch:1, lfofilt:1, lfohowl:1, mpe:1, dmotion:1, mode:1, m1src:1, m2src:1, m3src:1, lfo2rate:0, lfosync:1, dsync:1 };
+  function norm(id, v) { const r = RANGE[id]; if (!r) return 0; if (r[2]) return Math.log(v / r[0]) / Math.log(r[1] / r[0]); return (v - r[0]) / (r[1] - r[0]); }
+  function leansOn(ov) {
+    const s = [];
+    for (const [id, v] of Object.entries(ov)) {
+      const c = cardOf(id); if (!PARAMS[c]) continue;
+      if (["sus", "atk", "dec", "rel", "cutoff", "tune", "octave", "bend", "echotime", "lfodiv", "ddiv", "lfoshape", "m1via", "m2via", "m3via", "m1dst", "m2dst", "m3dst", "m1amt", "m2amt", "m3amt", "lfo2shape"].includes(id)) continue;
+      let w = DEF[id] !== undefined ? Math.abs(norm(id, v) - norm(id, DEF[id])) : .4;
+      if (SWITCHES[id] && (DEF[id] === undefined || DEF[id] === 0)) w += .35;
+      if (id === "pwave") w = .15;
+      s.push([c, w]);
+    }
+    const seen = new Set();
+    return s.sort((a, b) => b[1] - a[1]).filter(([c, w]) => w > .18 && !seen.has(c) && seen.add(c)).slice(0, 6).map(x => x[0]);
+  }
+  const UNITS = { vol:"dB", howl:"%", cutoff:"Hz", reso:"%", parents:"%", pups:"%", elders:"%", atk:"ms", rel:"ms", valley:"%", echo:"%", lament:"st", scoop:"st", glide:"ms",
+    moon:"%", bond:"ct", play:"%", pupdecay:"ms", disperse:"s", takedown:"ms", disharm:"ct", urgency:"%", bend:"st", howltime:"ms", muzzle:"Hz", lamrate:"Hz", grief:"st",
+    voiceprint:"%", envamt:"%", fdec:"ms", dec:"ms", sus:"%", valleysize:"s", echofb:"%", chorus:"%", territory:"%", breath:"%", lforate:"Hz", lfopitch:"st", lfofilt:"%",
+    lfohowl:"%", velbright:"%", tune:"ct", discord:"%", dtime:"ms", mpebend:"st", lfo2rate:"Hz", m1amt:"%", m2amt:"%", m3amt:"%", chordpull:"%" };
+  const DIV = { 4: "1/16", 7: "1/8", 9: "1/8 dotted", 10: "1/4", 13: "1/2", 15: "1 bar", 16: "2 bars" };
+  const SHAPES = ["Sine", "Triangle", "Saw", "Square", "S&H"];
+  const SRC = MOD_SOURCES.map(x => x[0]), DST = MOD_DESTS.map(x => x[0]);
+  const NAMES = Object.assign({}, ...Object.entries(PARAMS).map(([k, p]) => ({ [k]: p.name })));
+  [1, 2, 3].forEach(i => { NAMES["m" + i + "src"] = `Mod ${i} Src`; NAMES["m" + i + "via"] = `Mod ${i} Via`; NAMES["m" + i + "dst"] = `Mod ${i} Dest`; NAMES["m" + i + "amt"] = `Mod ${i} Amt`; });
+  function fmt(id, v) {
+    if (PDATA.opts[id]) return PDATA.opts[id][v] ?? v;
+    if (["echotime", "lfodiv", "ddiv"].includes(id)) return DIV[v] || "synced";
+    if (id === "lfoshape" || id === "lfo2shape") return SHAPES[v];
+    if (/^m\dsrc$|^m\dvia$/.test(id)) return SRC[v];
+    if (/^m\ddst$/.test(id)) return DST[v];
+    if (id === "lfosync" || id === "dsync" || id === "mpe") return v ? "On" : "Off";
+    const u = UNITS[id] || "";
+    if (u === "ms" && v >= 1000) return (+(v / 1000).toFixed(2)) + " s";
+    if (u === "Hz" && v >= 1000) return (+(v / 1000).toFixed(2)) + " kHz";
+    return (+v.toFixed(2)) + (u ? " " + u : "");
+  }
+
+  // ---------- render
+  const content = $("#content"), tocList = $("#tocList");
+  let html = "", toc = "";
+  const shinesBack = {};                      // preset -> cards that name it
+  for (const [id, p] of Object.entries(PARAMS)) (p.shine?.p || []).forEach(([n]) => (shinesBack[n] = shinesBack[n] || []).push(id));
+
+  for (const c of CHAPTERS) {
+    html += `<section class="ch" id="${c.id}" data-ch><h2>${c.title}${c.page ? `<span class="pg">${c.page} PAGE</span>` : ""}</h2>`;
+    html += `<div class="intro"><div class="std-only">${md(c.std)}</div><div class="adv-only">${md(c.adv)}</div></div>`;
+    let sub = "";
+    if (c.params) {
+      html += `<div class="cards">`;
+      for (const id of c.params) {
+        const p = PARAMS[id];
+        sub += `<li><a href="#p-${id}">${p.name}</a></li>`;
+        const sh = p.shine || {};
+        const chips = (sh.p || []).map(([n, note]) => presetLink(n, note, "chip")).join("");
+        let tbl = "";
+        if (p.table) {
+          const rows = (p.table === "src" ? MOD_SOURCES : MOD_DESTS).map(([a, b]) => `<tr><td>${a}</td><td>${p.table === "src" ? b : "100% = " + b}</td></tr>`).join("");
+          tbl = `<div class="tbl modtbl adv-only"><table class="kv"><tbody>${rows}</tbody></table></div>`;
+        }
+        html += `<article class="card" id="p-${id}" data-search="${(p.name + " " + p.std + " " + (p.where || "")).replace(/<[^>]+>|"/g, " ").toLowerCase()}">
+          <h3>${p.name}</h3>
+          <div class="meta"><span><b>${p.range}</b></span><span>Default <b>${p.def}</b></span><span>${p.where}</span><span class="tech adv-only">${p.tech || ""}</span></div>
+          ${p.needs ? `<p class="needs">${md(p.needs)}</p>` : ""}
+          <p class="std-only">${md(p.std)}</p><p class="adv-only">${md(p.adv)}</p>${tbl}
+          <div class="shine"><span class="lbl">Shines in</span>${sh.u ? `<span class="uni">${sh.u}</span>` : ""}<span class="chips">${chips}</span></div>
+        </article>`;
+      }
+      html += `</div>`;
+    }
+    if (c.kind === "presets") {
+      const cats = {};
+      PDATA.presets.forEach(([n, ov], i) => { const k = n.split(" ")[0]; (cats[k] = cats[k] || []).push([n, ov, i]); });
+      for (const k of ["PAD", "LEAD", "BASS", "KEYS", "ATMOS", "FX", "INIT"]) {
+        if (!cats[k]) continue;
+        sub += `<li><a href="#cat-${k.toLowerCase()}">${k}</a></li>`;
+        html += `<div class="cat" id="cat-${k.toLowerCase()}"><h3>${k} · ${cats[k].length}</h3><div class="plist">`;
+        for (const [n, ov, i] of cats[k]) {
+          const lean = leansOn(ov).map(id => `<a class="chip" href="#p-${id}">${PARAMS[id].name}</a>`).join("");
+          const rows = Object.entries(ov).map(([id, v]) => `<dt>${NAMES[id] || id}</dt><dd>${fmt(id, v)}</dd>`).join("");
+          const note = PRESET_NOTES[n] || (PSRC[n] || "");
+          html += `<div class="preset" id="${PRESET_ID(n)}" data-search="${(n + " " + note).replace(/"/g, " ").toLowerCase()}"><h4>${n.replace(/^\w+ /, "")}<small>#${i}</small></h4>
+            <p>${note}</p><div class="chips">${lean}</div>
+            <dl class="adv-only">${rows}</dl></div>`;
+        }
+        html += `</div></div>`;
+      }
+    }
+    html += `</section>`;
+    toc += `<li data-for="${c.id}"><a href="#${c.id}">${c.title}</a>${sub ? `<ol class="sub">${sub}</ol>` : ""}</li>`;
+  }
+  content.innerHTML = html;
+  tocList.innerHTML = toc;
+
+  // ---------- Standard / Advanced
+  const body = document.body;
+  function setMode(m) {
+    body.classList.toggle("std", m === "std"); body.classList.toggle("adv", m === "adv");
+    $("#mStd").setAttribute("aria-pressed", m === "std"); $("#mAdv").setAttribute("aria-pressed", m === "adv");
+    try { localStorage.setItem("wolfpak-manual-mode", m); } catch (e) {}
+  }
+  let saved = "std"; try { saved = localStorage.getItem("wolfpak-manual-mode") || "std"; } catch (e) {}
+  setMode(saved);
+  $("#mStd").onclick = () => setMode("std"); $("#mAdv").onclick = () => setMode("adv");
+
+  // ---------- jump links with a Back button (PDF-style)
+  const backBtn = $("#back"), stack = [];
+  function flash(el) { el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
+  document.addEventListener("click", e => {
+    const a = e.target.closest('a[href^="#"]'); if (!a) return;
+    const id = a.getAttribute("href").slice(1), el = document.getElementById(id); if (!el) return;
+    e.preventDefault();
+    if (!a.closest("nav.toc") && !a.closest(".brand")) { stack.push(window.scrollY); backBtn.hidden = false; }
+    body.classList.remove("toc-open"); $("#menuBtn").setAttribute("aria-expanded", "false");
+    if ($("#q").value) { $("#q").value = ""; filter(""); }
+    el.scrollIntoView({ block: "start" });
+    if (el.matches(".card, .preset")) flash(el);
+    try { history.replaceState(null, "", "#" + id); } catch (e) {}
+  });
+  backBtn.onclick = () => { const y = stack.pop(); if (y !== undefined) window.scrollTo(0, y); backBtn.hidden = stack.length === 0; };
+
+  // ---------- contents rail: highlight the chapter in view
+  const tocItems = [...tocList.children];
+  const obs = new IntersectionObserver(es => es.forEach(en => {
+    if (!en.isIntersecting) return;
+    tocItems.forEach(li => { const on = li.dataset.for === en.target.id; li.classList.toggle("open", on); li.firstChild.classList.toggle("on", on); });
+  }), { rootMargin: "-20% 0px -70% 0px" });
+  document.querySelectorAll("[data-ch]").forEach(s => obs.observe(s));
+  $("#menuBtn").onclick = () => { const o = body.classList.toggle("toc-open"); $("#menuBtn").setAttribute("aria-expanded", o); };
+
+  // ---------- search
+  function filter(q) {
+    q = q.trim().toLowerCase(); let any = false;
+    document.querySelectorAll("[data-ch]").forEach(sec => {
+      const items = sec.querySelectorAll("[data-search]");
+      let hits = 0;
+      items.forEach(it => { const m = !q || it.dataset.search.includes(q); it.hidden = !m; if (m) hits++; });
+      sec.querySelectorAll(".cat").forEach(cat => cat.hidden = q && !cat.querySelector("[data-search]:not([hidden])"));
+      const show = !q || hits > 0 || sec.querySelector("h2").textContent.toLowerCase().includes(q);
+      sec.hidden = !show; sec.querySelector(".intro").hidden = !!q && hits > 0; if (show) any = true;
+    });
+    $("#empty").style.display = any ? "none" : "block";
+  }
+  $("#q").addEventListener("input", e => filter(e.target.value));
+
+  if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) setTimeout(() => el.scrollIntoView(), 50); }
+})();
+</script>
+
+</body>
+</html>
