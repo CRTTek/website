@@ -1,4 +1,4 @@
-# Wolfpak controls reference (v1.12, beta)
+# Wolfpak controls reference (v1.13, beta)
 
 Wolfpak plays every note as a whole wolf family: two **parents** (the main oscillators), **pups** an octave up,
 **elders** an octave down, and up to four extra **pack** howlers, all shaped by a **howl** (a vowel-like formant).
