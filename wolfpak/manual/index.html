@@ -189,7 +189,7 @@ footer { margin-top: 56px; border-top: 1px solid var(--line); padding-top: 18px;
   <main id="main">
     <div class="hero">
       <svg class="moon" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="mg" cx="40%" cy="38%" r="70%"><stop offset="0" stop-color="var(--aurora)" stop-opacity=".9"/><stop offset="1" stop-color="var(--accent)" stop-opacity=".55"/></radialGradient></defs><circle cx="50" cy="50" r="44" fill="none" stroke="var(--line)" stroke-width="1"/><path d="M62 16a36 36 0 1 0 22 52A30 30 0 0 1 62 16z" fill="url(#mg)"/></svg>
-      <div class="eyebrow">CRTTek · Wolfpak 1.13 (beta)</div>
+      <div class="eyebrow">CRTTek · Wolfpak 1.14 (beta)</div>
       <h1>The Wolfpak field guide</h1>
       <p>Every control on every page, what it does, and the factory presets where you can hear it best. Tap any highlighted word to jump to it.</p>
       <div class="mode-note std-only"><b>Standard</b> view: what you need to play. Switch to <b>Advanced</b> at the top for the technical detail behind each control.</div>
@@ -197,7 +197,7 @@ footer { margin-top: 56px; border-top: 1px solid var(--line); padding-top: 18px;
     </div>
     <div id="content"></div>
     <p class="empty" id="empty">Nothing matches that search.</p>
-    <footer>Wolfpak by CRTTek. Questions or ideas: support@crttek.com or crttek.com/support. This manual covers version 1.13; controls marked "Wakes up when" only change the sound once the named condition is met.</footer>
+    <footer>Wolfpak by CRTTek. Questions or ideas: support@crttek.com or crttek.com/support. This manual covers version 1.14; controls marked "Wakes up when" only change the sound once the named condition is met. In the app those knobs are dimmed until then.</footer>
   </main>
 </div>
 <button class="back" id="back" hidden>&larr; Back</button>
@@ -211,7 +211,7 @@ const CHAPTERS = [
   std: `<p>Wolfpak plays every note as a whole wolf family instead of a single oscillator. Two [[parents]] sing the note, [[pups]] play an octave above, [[elders]] arrive an octave below, and up to four extra howlers join as the [[packsize|pack]]. A [[howl]] shapes all of them like an open mouth shaping a vowel.</p>
 <ol class="steps">
 <li><b>Open it.</b> Load Wolfpak as a VST3 instrument in your DAW, run the standalone app, or load it on a track on the MPC.</li>
-<li><b>Pick a sound.</b> Use the arrows by the preset name, or click the name to browse categories. See [[presets|Presets]].</li>
+<li><b>Pick a sound.</b> Use the arrows by the preset name, or click the name to browse categories. On the MPC use the BROWSE page, on Android the filter chips. See [[presets|Presets]].</li>
 <li><b>Shape it on HOME.</b> Drag across the picture: left and right is [[howl|Howl]], up and down is [[moon|Moon]].</li>
 <li><b>Tear the pack apart.</b> Turn up [[discord|Discord]], then try the Tear and Reunite settings of [[dmotion|Motion]].</li>
 <li><b>Save it.</b> Click the preset name, then <i>Save current sound...</i></li>
@@ -228,16 +228,19 @@ const CHAPTERS = [
 <tr><td>Mouse wheel over a knob</td><td>Steps the value.</td></tr>
 <tr><td>Double-click a knob</td><td>Back to its default.</td></tr>
 <tr><td>Right-click a knob</td><td>Type an exact value (for example <code>2.4k</code>), reset it, or MIDI-learn it.</td></tr>
-<tr><td>Rest the mouse on a control</td><td>A one-line tip on what it does.</td></tr>
+<tr><td>Rest the mouse on a control</td><td>A one-line tip on what it does, and how much it is doing right now.</td></tr>
+<tr><td>A dimmed knob</td><td>It can't change the sound right now (for example Echo Time while Echo and Moon are at 0). Rest the mouse on it to see what wakes it up. It still turns, and it lights up as soon as it can be heard.</td></tr>
 <tr><td>&#9664; / &#9654; by the preset name</td><td>Previous or next factory preset.</td></tr>
 <tr><td>Click the preset name</td><td>The preset menu. See [[presets|Presets]].</td></tr>
 <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd></td><td>Undo and redo.</td></tr>
 <tr><td><b>A</b> / <b>B</b></td><td>Flip between two versions of your sound to compare them.</td></tr>
-<tr><td>Click the WOLFPAK name</td><td>Window size (75% to 200%), update check and License.</td></tr>
+<tr><td>Click the WOLFPAK name</td><td>Window size (75% to 200%), <i>Show only what matters</i>, update check, this Manual, License and bug reports.</td></tr>
+<tr><td><i>Show only what matters</i></td><td>Fades the idle knobs further, so the controls that shape the current sound stand out. In the WOLFPAK menu (and the View menu of the standalone app); <b>FOCUS</b> on Android.</td></tr>
 </tbody></table>
-<p>The pages are HOME, [[ch-discord|DISCORD]], [[ch-family|FAMILY]], [[ch-howl|HOWL]], [[ch-space|SPACE]], [[ch-motion|MOTION]] and [[ch-mod|MOD]]. The chapters below follow the same order.</p>`,
+<p>The pages are HOME, [[ch-discord|DISCORD]], [[ch-family|FAMILY]], [[ch-howl|HOWL]], [[ch-space|SPACE]], [[ch-motion|MOTION]] and [[ch-mod|MOD]]. The chapters below follow the same order. The MPC adds an eighth page, BROWSE: see [[mpc-android|MPC and Android]].</p>`,
   adv: `<p>MIDI learn maps one CC to one parameter. Right-click a knob, choose MIDI learn, then move a control on your keyboard. Mappings are stored per user in <code>%APPDATA%\\CRTTek\\Wolfpak\\midilearn.txt</code> and shared by the plugin and the standalone app. Learned CCs sit on top of the fixed CC map in [[midi|MIDI]].</p>
-<p>Typed values accept unit suffixes such as <code>k</code> for thousands, so <code>2.4k</code> on Cutoff means 2400 Hz. Undo history and A/B are kept per plugin instance and are not saved with the project.</p>` },
+<p>Typed values accept unit suffixes such as <code>k</code> for thousands, so <code>2.4k</code> on Cutoff means 2400 Hz. Undo history and A/B are kept per plugin instance and are not saved with the project.</p>
+<p>Knob brightness follows each control's <i>influence</i>: how much it can change the sound right now, from 0 to 100%. It is worked out only from the other controls' settings (no audio analysis) and the sound engine never reads it, so it cannot change what you hear. A knob is drawn at 35% brightness at influence 0, rising to full brightness (35% + 65% &times; &radic;influence), so anything audible reads clearly lit. The tooltip shows <i>Influence N%</i> and, when it is low, what wakes the knob up. With <i>Show only what matters</i> on, knobs under 10% influence drop to 15% brightness. The setting is remembered. The MPC screen can't combine several controls into one brightness, so MPC knobs don't dim.</p>` },
 
 { id: "ch-home", title: "HOME and the four macros", kind: "params", page: "HOME",
   std: `<p>HOME holds the controls you reach for while playing. Dragging across the picture moves two of them at once: left and right is [[howl]], up and down is [[moon]]. The knobs below are [[cutoff]], [[valley]], [[discord]] and [[vol|Volume]].</p><p>The four macros are Howl, Moon, Discord and Cutoff. Each is one gesture that changes several things at once.</p>`,
@@ -265,9 +268,9 @@ const CHAPTERS = [
   params: ["valley", "valleysize", "chorus", "echo", "echotime", "echofb", "territory"] },
 
 { id: "ch-motion", title: "MOTION", kind: "params", page: "MOTION",
-  std: `<p>MOTION has the main LFO, a slow or fast wobble you can send to pitch, filter and howl, plus breath noise, velocity brightness and tuning.</p>`,
+  std: `<p>MOTION has the main LFO, a slow or fast wobble you can send to pitch, filter and howl, plus breath noise, velocity brightness and tuning: Tune, the [[a4|A4]] reference pitch and Octave.</p>`,
   adv: `<p>LFO 1 is global: one oscillator shared by all voices, so every note wobbles together. For a per-note feel, use Random or Velocity in the [[ch-mod|mod matrix]] instead.</p>`,
-  params: ["lfoshape", "lfosync", "lforate", "lfodiv", "lfopitch", "lfofilt", "lfohowl", "breath", "velbright", "tune", "octave", "howlsync"] },
+  params: ["lfoshape", "lfosync", "lforate", "lfodiv", "lfopitch", "lfofilt", "lfohowl", "breath", "velbright", "tune", "a4", "octave", "howlsync"] },
 
 { id: "ch-mod", title: "MOD and MPE", kind: "params", page: "MOD",
   std: `<p>MOD lets you wire things up yourself. Three slots each take a source (what moves), an optional via (what scales it), a destination (what gets moved) and an amount. The page also has a second LFO and MPE support.</p>`,
@@ -279,13 +282,14 @@ const CHAPTERS = [
 <ul>
 <li><b>&#9733; FAVORITES</b>: the sounds you starred.</li>
 <li><b>PAD, LEAD, BASS, KEYS, ATMOS, FX, INIT</b>: the 83 factory sounds by category.</li>
+<li><b>DISCORD (showcases)</b>: the 14 sounds built around [[discord|Discord]], in one place.</li>
 <li><b>USER</b>: your saved sounds, plus <i>Open presets folder</i>.</li>
 <li><b>Search...</b>: type part of a name or a category, such as <i>bass</i>, <i>moon</i> or <i>discord</i>.</li>
 <li><b>Save current sound...</b>: name it and it is saved in <code>Documents\\CRTTek\\Wolfpak\\Presets</code>.</li>
 <li><b>&#9733; Add to favorites</b> / <b>&#9734; Remove</b>: stars the current sound.</li>
 </ul>
-<p>On the MPC, use the MPC's own program save. The factory presets are the same on every platform. Each preset below lists the controls it leans on. Tap one to read about it.</p>`,
-  adv: `<p>User presets are <code>.wolfpreset</code> files that the app and the plugin share, and you can copy them to another PC. A factory preset is the default value of every control plus the overrides listed under each preset below. INIT Wolf is the plainest starting point: no howl, pups, elders or pack, filter fully open, no effects. Preset numbers never change (new presets are appended), so CC3 and Program Change numbers in old projects still pick the same sound.</p>` },
+<p>On the MPC, pick sounds on the BROWSE page and save with the MPC's own program save; on Android, use the filter chips, sort and long-press to star a favorite (see [[mpc-android|MPC and Android]]). The factory presets are the same on every platform. Each preset below lists the controls it leans on. Tap one to read about it.</p>`,
+  adv: `<p>User presets are <code>.wolfpreset</code> files that the app and the plugin share, and you can copy them to another PC. A factory preset is the default value of every control plus the overrides listed under each preset below. INIT Wolf is the plainest starting point: no howl, pups, elders or pack, filter fully open, no effects. Preset numbers never change (new presets are appended), so CC3 and Program Change numbers in old projects still pick the same sound. Loading a preset keeps your [[a4|A4]] setting. The Discord showcases are the factory presets with Discord above 0.</p>` },
 
 { id: "midi", title: "MIDI and expression", kind: "text",
   std: `<table class="kv"><tbody>
@@ -326,9 +330,32 @@ const CHAPTERS = [
 <tr><td>Help &gt; Check for updates</td><td>Automatic check on or off, or check now</td></tr>
 <tr><td>View &gt; Window size</td><td>75% to 200%</td></tr>
 <tr><td>Help &gt; License</td><td>Opens the license at crttek.com</td></tr>
+<tr><td>Help &gt; Manual</td><td>Opens this manual</td></tr>
+<tr><td>Help &gt; Report a bug or suggest an idea</td><td>Opens the request page at crttek.com</td></tr>
+<tr><td>View &gt; Show only what matters</td><td>Fades the idle knobs (also in the WOLFPAK menu)</td></tr>
 </tbody></table>
 <p>When a newer version is out, an <b>UPDATE</b> button appears. It downloads the Windows installer.</p>`,
   adv: `<p>The standalone app and the VST3 run the same engine and share user presets and MIDI-learn mappings. With "All MIDI inputs" selected, every connected keyboard plays, so a controller keyboard and a pad controller can be used together. The update check runs in the background and never blocks audio.</p>` },
+
+{ id: "mpc-android", title: "MPC and Android", kind: "text",
+  std: `<h3>On the MPC</h3>
+<p>Wolfpak has eight pages on the MPC: HOME, DISCORD, FAMILY, HOWL, SPACE, MOTION, MOD and <b>BROWSE</b>.</p>
+<table class="kv"><tbody>
+<tr><td>BROWSE (page 8)</td><td>Pick a <b>Family</b> (Pad, Lead, Bass, Keys, Atmos, FX or Discord), then a sound from its list. It loads straight away.</td></tr>
+<tr><td>MOTION Q-Links</td><td>[[a4|A4]] is Q-Link 11 on the MOTION page, so Octave is on Q12 and Howl Sync on Q13. Projects saved with earlier versions load with the same sound.</td></tr>
+<tr><td>Saving</td><td>Use the MPC's own program save. Your A4 setting is saved with the project.</td></tr>
+<tr><td>Knob dimming</td><td>Not on the MPC: its screen can't show it. The "Wakes up when" notes in this manual tell you the same thing.</td></tr>
+</tbody></table>
+<h3>On Android</h3>
+<table class="kv"><tbody>
+<tr><td>Pages</td><td>All seven pages. On a narrow screen the tabs move to their own row.</td></tr>
+<tr><td>Preset list</td><td>Filter chips (All, Pad, Lead, Bass, Keys, Atmos, FX, Discord, Favorites) and a sort button (by number or A&ndash;Z). Long-press a preset to star it. Your filter and sort are remembered.</td></tr>
+<tr><td>FOCUS</td><td>Fades the knobs that can't change the sound right now, so the important ones stand out.</td></tr>
+<tr><td>Long-press a knob</td><td>On A4: the 432, 440, 442 and 444 Hz quick picks.</td></tr>
+<tr><td>Tap the logo or "Beta"</td><td>About: the version, plus buttons for this <b>Manual</b> and <b>Report a bug</b>.</td></tr>
+</tbody></table>`,
+  adv: `<p>The BROWSE controls are not automatable, are not part of any preset, and are never applied from a saved song, so opening a project never loads a preset over its own sound. Choosing a preset any other way (the host list, CC3 or Program Change) moves the BROWSE page to match. The Discord family lists every factory preset with Discord above 0, under its full name.</p>
+<p>Android runs the same engine as the desktop and MPC, so presets sound the same. Knob dimming there uses the same influence table as the desktop (see [[everywhere|Using the screen]]). USB MIDI keyboards have not been tested with Android 0.3.0-beta yet.</p>` },
 ];
 
 // Mod matrix tables used by the Src/Via/Dest cards
@@ -376,8 +403,8 @@ ddiv: { name: "Motion Div", range: "1/64 to 2 bars", def: "1 bar", where: "DISCO
   needs: "Needs Motion Sync on, Motion set to Tear or Reunite, and Discord above 0.",
   shine: { p: [["FX Pack Riser", "2 bars"], ["PAD Homecoming", "1 bar"]] } },
 chordpull: { name: "Chord Pull", range: "0 to 100%", def: "0%", where: "DISCORD", tech: "id chordpull",
-  std: `Makes chords grind against themselves. As the pack tears, each wolf leans toward the detune that clashes hardest with the other notes you are holding. The parents stay on the note, so the chord still reads. At Discord 0 everything is still in tune.`,
-  adv: `When the held chord changes, each voice runs a roughness search (Plomp&ndash;Levelt / Sethares model, first 4 partials of each note) over detunes from &minus;100 to +100 cents in 12.5-cent steps against every other held note and its own parents, and picks the 4 roughest targets at least 25 cents apart. Each pack howler then blends from its normal spread toward its target: cents += Chord Pull &times; (tear &times; target &minus; spread). It only works in Poly, and only between different held notes.`,
+  std: `Makes chords grind against themselves. As the pack tears, each wolf moves onto the detune that clashes hardest with the other notes you are holding and steps forward in the mix, so the grind is easy to hear. The parents stay on the note, so the chord still reads. At Discord 0 everything is still in tune.`,
+  adv: `When the held chord changes, each voice runs a roughness search (Plomp&ndash;Levelt / Sethares model, first 4 partials of each note) over detunes from &minus;100 to +100 cents in 12.5-cent steps against every other held note and its own parents, and picks the 4 roughest targets at least 25 cents apart. Each pack howler then blends from its normal spread onto the exact target: cents += pull &times; (target &minus; spread), where pull = Chord Pull &times; min(tear / 50%, 1), gliding over about 15 ms so a new chord never clicks. The pulled howlers are lifted by up to 2&times; (+6 dB) at full pull, and the whole voice is trimmed by 1 / (1 + 0.35 &times; pull) so the level holds. Since 1.14 this is about twice as rough as before; only PAD Grinding Pack changed. It only works in Poly, and only between different held notes.`,
   needs: "Needs Discord above 0 and Mode set to Poly. Hold at least two notes.",
   shine: { p: [["PAD Grinding Pack", "100%"]], u: "Try it on any Discord pad: PAD The Fracture, PAD Long Night, PAD Quarrel." } },
 disharm: { name: "Disharmony", range: "0 to 50 cents", def: "12 cents", where: "DISCORD, FAMILY", tech: "id disharm",
@@ -590,9 +617,13 @@ velbright: { name: "Vel>Bright", range: "0 to 100%", def: "30%", where: "MOTION"
   adv: `Cutoff offset = amount &times; (velocity &minus; 0.7) &times; 3 octaves, so velocity about 89 is neutral, a hard hit opens up to +0.9 octave and a soft one closes up to &minus;2.1 octaves at 100%.`,
   shine: { u: "Universal.", p: [["BASS Acid Paw", "70%"], ["LEAD Snap Jaw", "60%"], ["KEYS Lodge Piano", "50%"]] } },
 tune: { name: "Tune", range: "&plusmn;100 cents", def: "0", where: "MOTION", tech: "id tune",
-  std: `Fine tuning, to match other instruments.`,
-  adv: `Shifts every oscillator of every voice.`,
+  std: `Fine tuning, to match other instruments. To tune to a reference pitch such as 432 or 442 Hz, use [[a4|A4]] instead.`,
+  adv: `Shifts every oscillator of every voice, on top of the [[a4|A4]] reference. Unlike A4, Tune is part of each preset.`,
   shine: { u: "Universal." } },
+a4: { name: "A4", range: "415 to 466 Hz", def: "440 Hz", where: "MOTION", tech: "id a4 · MPC Q-Link 11 on MOTION",
+  std: `The concert pitch: the frequency of the A above middle C. Leave it at 440 Hz for standard tuning, or set it to match a band, a recording or an old instrument. It is saved with your song and kept when you change preset. Right-click it (long-press on Android) for 432, 440, 442 or 444 Hz.`,
+  adv: `Every pitch scales with it: note frequency = A4 &times; 2^((note &minus; 69) / 12), so 444 Hz is +15.67 cents and 415 Hz is about &minus;101 cents (baroque pitch). The value is rounded to 0.1 Hz as shown, so 440 is exactly the pre-1.14 tuning. A4 is not part of the factory presets (they stop before it) and the preset menu keeps it when you load a sound, so your tuning survives preset changes. On the MPC it is a plain knob without the quick picks.`,
+  shine: { u: "Universal. Every preset follows it." } },
 octave: { name: "Octave", range: "&minus;2 to +2", def: "0", where: "MOTION", tech: "id octave",
   std: `Shifts the whole synth up or down by octaves.`,
   adv: `Added to the pitch before key tracking of the filter is applied, so the tone follows the shifted pitch.`,
