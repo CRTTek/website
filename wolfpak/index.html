@@ -12,14 +12,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@300;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css">
 <title>Wolfpak | Free wolf-pack synthesizer (VST3, standalone, Akai MPC) | CRTTek</title>
-<meta name="description" content="Wolfpak is a free synthesizer where every note is a whole wolf family. VST3 plugin and standalone app for Windows, plus Akai MPC.">
+<meta name="description" content="Wolfpak is a free synthesizer where every note is a whole wolf family. VST3 plugin and standalone app for Windows and Mac (plus Audio Unit on Mac), Akai MPC and Android.">
 <meta property="og:title" content="Wolfpak by CRTTek">
 <meta property="og:description" content="A free synthesizer where every note is a whole wolf family. VST3, standalone and Akai MPC.">
 <meta property="og:image" content="https://www.crttek.com/assets/img/og-wolfpak.jpg">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Wolfpak","applicationCategory":"MultimediaApplication","applicationSubCategory":"Synthesizer plugin","operatingSystem":"Windows 10, Windows 11, Akai MPC OS 3.10.1+","url":"https://www.crttek.com/wolfpak/","image":"https://www.crttek.com/assets/img/og-wolfpak.jpg","downloadUrl":"https://github.com/CRTTek/wolfpak/releases/latest","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"CRTTek","url":"https://www.crttek.com/"}}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Wolfpak","applicationCategory":"MultimediaApplication","applicationSubCategory":"Synthesizer plugin","operatingSystem":"Windows 10, Windows 11, macOS 10.13+, Akai MPC OS 3.10.1+, Android 11+","url":"https://www.crttek.com/wolfpak/","image":"https://www.crttek.com/assets/img/og-wolfpak.jpg","downloadUrl":"https://github.com/CRTTek/wolfpak/releases/latest","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"CRTTek","url":"https://www.crttek.com/"}}
 </script>
 </head>
 <body class="sky">
@@ -46,7 +46,7 @@
         <a class="btn btn-ghost" href="#listen">&#9654;&ensp;Listen</a>
       </div>
       <ul class="badges">
-        <li>Beta</li><li>Free</li><li>Windows 10/11 64-bit</li><li>VST3</li><li>Standalone app</li><li>Akai MPC</li><li>Android (beta)</li><li>Code-signed</li>
+        <li>Beta</li><li>Free</li><li>Windows 10/11 64-bit</li><li>macOS</li><li>VST3</li><li>Audio Unit</li><li>Standalone app</li><li>Akai MPC</li><li>Android (beta)</li><li>Code-signed</li>
       </ul>
       <div class="hero-ui shot"><img width="1280" height="680" src="../assets/img/screen-home.webp" srcset="../assets/img/screen-home-640.webp 640w, ../assets/img/screen-home.webp 1280w" sizes="(max-width: 960px) 100vw, 900px" alt="Wolfpak home screen with the moon, the howling pack, the preset menu and four macro knobs"></div>
     </div>
@@ -165,13 +165,17 @@
       <div class="download-box">
         <div class="eyebrow">Download</div>
         <h2>Get Wolfpak free</h2>
-        <p class="muted">Windows 10/11 64-bit, code-signed. Works in any DAW that loads VST3 (Cubase, Ableton Live, Reaper, Studio One, FL Studio), or run the standalone app on its own. A MIDI keyboard is optional: the app also plays from your computer keyboard.</p>
+        <p class="muted">Windows 10/11 64-bit and macOS (Apple silicon and Intel), signed. Works in any DAW that loads VST3 (Cubase, Ableton Live, Reaper, Studio One, FL Studio, Bitwig) or, on a Mac, Audio Units (Logic Pro, GarageBand). Or run the standalone app on its own. A MIDI keyboard is optional: the app also plays from your computer keyboard.</p>
         <p class="muted">Wolfpak is free while it's in beta. When it leaves beta, it becomes a paid instrument. Expect changes and the odd bug along the way. <a href="../support/requests/">Let us know</a> if you find one.</p>
         <a class="btn btn-primary btn-install" href="https://github.com/CRTTek/wolfpak/releases/latest/download/Wolfpak-Setup-Windows.exe">Install for Windows <small>Recommended · plugin and app in one installer</small></a>
+        <a class="btn btn-primary btn-install" data-mac href="https://github.com/CRTTek/wolfpak/releases/latest/download/Wolfpak-Mac.pkg">Install for Mac <small>VST3, Audio Unit and app in one installer · Apple silicon and Intel</small></a>
         <p class="fine download-or">Or choose a download:</p>
         <div class="download-grid">
           <a class="btn btn-primary" href="https://github.com/CRTTek/wolfpak/releases/latest/download/Wolfpak-VST3-Windows.zip">VST3 plugin <small>Windows</small></a>
           <a class="btn btn-primary" href="https://github.com/CRTTek/wolfpak/releases/latest/download/Wolfpak-Standalone-Windows.zip">Standalone app <small>Windows</small></a>
+          <a class="btn btn-primary" data-mac href="https://github.com/CRTTek/wolfpak/releases/latest/download/Wolfpak-VST3-Mac.zip">VST3 plugin <small>Mac</small></a>
+          <a class="btn btn-primary" data-mac href="https://github.com/CRTTek/wolfpak/releases/latest/download/Wolfpak-AU-Mac.zip">Audio Unit <small>Mac</small></a>
+          <a class="btn btn-primary" data-mac href="https://github.com/CRTTek/wolfpak/releases/latest/download/Wolfpak-Standalone-Mac.zip">Standalone app <small>Mac</small></a>
           <a class="btn btn-ghost" href="https://github.com/CRTTek/wolfpak/releases/latest/download/Wolfpak-MPC.zip">Akai MPC <small>MPC OS 3.10.1+</small></a>
           <a class="btn btn-ghost" data-android href="https://github.com/CRTTek/wolfpak/releases/download/android-v0.4.0-beta/Wolfpak-Android-0.4.0-beta.apk">Android app <small>Beta · Android 11+</small></a>
         </div>
@@ -181,11 +185,11 @@
           <tr><th>Version</th><td><span data-gh="version">1.14.0</span> <span class="muted">(<span data-gh="date">6 Dec 2026</span>)</span></td></tr>
           <tr><th>Status</th><td>Beta</td></tr>
           <tr><th>Price</th><td>Free during the beta. Paid once it leaves beta.</td></tr>
-          <tr><th>Formats</th><td>VST3 plugin and standalone app (Windows), plugin instrument on Akai MPC, app for Android phones and tablets</td></tr>
+          <tr><th>Formats</th><td>VST3 plugin and standalone app (Windows and Mac), Audio Unit (Mac), plugin instrument on Akai MPC, app for Android phones and tablets</td></tr>
           <tr><th>Windows</th><td>Windows 10 or 11, 64-bit. Code-signed.</td></tr>
           <tr><th>Akai MPC</th><td>Standalone MPCs on MPC OS 3.10.1 or later (not the MPC Sample)</td></tr>
           <tr><th>Android</th><td>Android 11 or newer, 64-bit (arm64). Early beta, version <span data-android-version>0.4.0</span>.</td></tr>
-          <tr><th>Mac</th><td>Not yet</td></tr>
+          <tr><th>Mac</th><td>macOS 10.13 or newer, Apple silicon and Intel. Signed and notarized by Apple.</td></tr>
           <tr><th>Sounds</th><td>83 factory presets, plus your own</td></tr>
           <tr><th>Download</th><td>Installer about <span data-gh="size-setup">18</span> MB. Zips about <span data-gh="size-zip">8</span> MB each. Android app about 4 MB.</td></tr>
         </table>
@@ -202,6 +206,15 @@
             <li>App: open the Wolfpak Standalone folder and double-click <code>Wolfpak.exe</code>.</li>
           </ol>
           <p class="fine">If Windows says "Windows protected your PC", click More info, then Run anyway.</p>
+        </details>
+        <details>
+          <summary>Install on Mac</summary>
+          <ol>
+            <li>Open <code>Wolfpak-Mac.pkg</code> and follow the installer. It puts the VST3 in <code>/Library/Audio/Plug-Ins/VST3</code>, the Audio Unit in <code>/Library/Audio/Plug-Ins/Components</code> and the app in Applications. Click Customize to leave any of them out.</li>
+            <li>Restart your DAW or rescan plugins. Logic Pro and GarageBand find it under Audio Units &gt; CRTTek.</li>
+          </ol>
+          <p>Prefer the zips? Unzip and copy <code>Wolfpak.vst3</code> or <code>Wolfpak.component</code> into the folders above (or the same folders in your user Library), or drag <code>Wolfpak.app</code> to Applications.</p>
+          <p class="fine">The app plays from a MIDI keyboard or your computer keyboard (A to P, Z and X change octave). Pick the sound output in its Audio menu.</p>
         </details>
         <details>
           <summary>Install on Android</summary>
@@ -271,7 +284,12 @@ document.querySelectorAll('[data-gh=version]').forEach(function(e){e.textContent
 document.querySelectorAll('[data-gh=date]').forEach(function(e){e.textContent=d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})});
 if(ms>0)document.querySelectorAll('[data-gh=size-setup]').forEach(function(e){e.textContent=Math.round(ms)});
 if(mz>0)document.querySelectorAll('[data-gh=size-zip]').forEach(function(e){e.textContent=Math.round(mz)});
+if(!as.some(function(a){return a.name==='Wolfpak-Mac.pkg'}))document.querySelectorAll('[data-mac]').forEach(function(e){e.hidden=true});
 }).catch(function(){});
+(function(){var mac=/Mac/.test(navigator.platform||'')&&!/iPhone|iPad/.test(navigator.userAgent);if(!mac)return;
+var m=document.querySelector('.btn-install[data-mac]'),w=document.querySelector('.btn-install:not([data-mac])');
+if(m&&w){w.parentNode.insertBefore(m,w);m.querySelector('small').textContent='Recommended · VST3, Audio Unit and app in one installer';
+w.querySelector('small').textContent='Plugin and app in one installer';w.classList.replace('btn-primary','btn-ghost');}})();
 </script>
 <script>
 fetch('https://api.github.com/repos/CRTTek/wolfpak/releases?per_page=20').then(function(r){return r.ok?r.json():null}).then(function(rs){
