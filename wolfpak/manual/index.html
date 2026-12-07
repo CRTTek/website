@@ -404,9 +404,9 @@ ddiv: { name: "Motion Div", range: "1/64 to 2 bars", def: "1 bar", where: "DISCO
   shine: { p: [["FX Pack Riser", "2 bars"], ["PAD Homecoming", "1 bar"]] } },
 chordpull: { name: "Chord Pull", range: "0 to 100%", def: "0%", where: "DISCORD", tech: "id chordpull",
   std: `Makes chords grind against themselves. As the pack tears, each wolf moves onto the detune that clashes hardest with the other notes you are holding and steps forward in the mix, so the grind is easy to hear. The parents stay on the note, so the chord still reads. At Discord 0 everything is still in tune.`,
-  adv: `When the held chord changes, each voice runs a roughness search (Plomp&ndash;Levelt / Sethares model, first 4 partials of each note) over detunes from &minus;100 to +100 cents in 12.5-cent steps against every other held note and its own parents, and picks the 4 roughest targets at least 25 cents apart. Each pack howler then blends from its normal spread onto the exact target: cents += pull &times; (target &minus; spread), where pull = Chord Pull &times; min(tear / 50%, 1), gliding over about 15 ms so a new chord never clicks. The pulled howlers are lifted by up to 2&times; (+6 dB) at full pull, and the whole voice is trimmed by 1 / (1 + 0.35 &times; pull) so the level holds. Since 1.14 this is about twice as rough as before; only PAD Grinding Pack changed. It only works in Poly, and only between different held notes.`,
+  adv: `When the held chord changes, each voice runs a roughness search (Plomp&ndash;Levelt / Sethares model, first 4 partials of each note) over detunes from &minus;100 to +100 cents in 12.5-cent steps against every other held note and its own parents, and picks the 4 roughest targets at least 25 cents apart. Each pack howler then blends from its normal spread onto the exact target: cents += pull &times; (target &minus; spread), where pull = Chord Pull &times; min(tear / 50%, 1), gliding over about 15 ms so a new chord never clicks. The pulled howlers are lifted by up to 2&times; (+6 dB) at full pull, and the whole voice is trimmed by 1 / (1 + 0.35 &times; pull) so the level holds. Since 1.14 this is about twice as rough as before; only the Grinding Pack pad changed. It only works in Poly, and only between different held notes.`,
   needs: "Needs Discord above 0 and Mode set to Poly. Hold at least two notes.",
-  shine: { p: [["PAD Grinding Pack", "100%"]], u: "Try it on any Discord pad: PAD The Fracture, PAD Long Night, PAD Quarrel." } },
+  shine: { p: [["PAD Grinding Pack", "100%"]], u: "Try it on any Discord pad: The Fracture, Long Night, Quarrel." } },
 disharm: { name: "Disharmony", range: "0 to 50 cents", def: "12 cents", where: "DISCORD, FAMILY", tech: "id disharm",
   std: `The fixed, uneven spread of the extra howlers. They never sing exactly the same pitch, which gives the pack its thick, chorus-like sound.`,
   adv: `The four howlers sit at +1.00, &minus;1.37, +0.62 and &minus;1.83 &times; Disharmony cents. The uneven ratios stop them beating in step with each other. Discord adds up to 40 cents on top.`,
@@ -742,7 +742,9 @@ const PDATA = {"presets":[["PAD The Pack",{"howl":65.0,"cutoff":2800.0,"pups":45
   }
   function presetLink(n, note, cls) {
     if (!presetNames.has(n)) return n;
-    return `<a class="${cls || "t"}" href="#${PRESET_ID(n)}">${n}${note ? `<i>${note}</i>` : ""}</a>`;
+    // 2.0: preset names show without their category word ("The Pack", not "PAD The Pack"), as in the app; the
+    // full names stay as the data keys (the MPC still shows them, since it can't browse by category)
+    return `<a class="${cls || "t"}" href="#${PRESET_ID(n)}">${n.startsWith("INIT ") ? n : n.replace(/^[A-Z]{2,5} /, "")}${note ? `<i>${note}</i>` : ""}</a>`;
   }
   function md(s) {
     return (s || "").replace(/\[\[([\w-]+)(?:\|([^\]]+))?\]\]/g, (m, id, l) => link(id, l))
