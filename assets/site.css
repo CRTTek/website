@@ -226,3 +226,4 @@ body.sky section.alt { background: transparent; border-color: transparent; }
 .steps { padding-left: 1.3em; }
 .steps li { margin-bottom: .8em; }
 code { overflow-wrap: anywhere; }
+[hidden] { display: none !important; }
