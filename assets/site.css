@@ -226,3 +226,7 @@ body.sky section.alt { background: transparent; border-color: transparent; }
 .steps { padding-left: 1.3em; }
 .steps li { margin-bottom: .8em; }
 code { overflow-wrap: anywhere; }
+
+/* Moonbase storefront: elements with data-moonbase-if are shown/hidden by toggling [hidden] */
+[hidden] { display: none !important; }
+.price-tag { font-family: var(--display); font-weight: 600; }
