@@ -10,6 +10,8 @@
   if (!mb) return;
 
   mb.setup(STORE, {
+    // Our header has its own Sign in / Account link, so hide Moonbase's floating toolbar.
+    toolbar: { enabled: false },
     theme: {
       dark: true,
       colors: { primary: '#a78bfa', background: '#0a0c1c' },
